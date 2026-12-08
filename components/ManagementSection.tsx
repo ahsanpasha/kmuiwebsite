@@ -1,0 +1,147 @@
+"use client";
+
+import React, { useState } from "react";
+import Image from "next/image";
+import { SiteContent } from "@/lib/site-data";
+import { ArrowRightIcon, CloseIcon } from "./Icons";
+import { RevealOnScroll } from "./RevealOnScroll";
+
+interface ManagementSectionProps {
+  content: SiteContent["team"];
+}
+
+export function ManagementSection({ content }: ManagementSectionProps) {
+  const [openBioId, setOpenBioId] = useState<string | null>(null);
+
+  const toggleBio = (id: string) => {
+    setOpenBioId((prev) => (prev === id ? null : id));
+  };
+
+  return (
+    <section className="relative bg-[#021542] text-white py-20 md:py-28 overflow-hidden">
+      {/* Atmospheric Radial Navy/Blue Glow Behind Portrait Grid */}
+      <div
+        className="pointer-events-none absolute top-1/4 right-1/4 w-[720px] h-[720px] rounded-full opacity-45 blur-3xl animate-glow"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(20, 74, 168, 0.55) 0%, rgba(3, 26, 77, 0) 72%)",
+        }}
+      />
+
+      <div className="relative z-10 max-w-[1320px] mx-auto px-6 md:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
+          {/* Left Sticky Header Column */}
+          <div className="lg:col-span-4 lg:sticky lg:top-28">
+            <RevealOnScroll>
+              <div className="inline-flex items-center gap-2 text-[13px] font-medium text-white/75">
+                <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                <span>{content.badge}</span>
+              </div>
+              <h2 className="mt-5 text-[2.4rem] md:text-[3.1rem] font-normal tracking-[-0.03em] text-white">
+                {content.heading}
+              </h2>
+              <p className="mt-5 text-[15px] leading-[1.65] text-white/75 max-w-xs">
+                {content.subtitle}
+              </p>
+            </RevealOnScroll>
+          </div>
+
+          {/* Right 2-Column Executive Portrait Grid */}
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-7 gap-y-10">
+            {content.members.map((member, idx) => {
+              const isOpen = openBioId === member.id;
+              return (
+                <RevealOnScroll key={member.id} delayMs={(idx % 2) * 90}>
+                  <div className="group">
+                    {/* Card Image + Bio Flip Overlay */}
+                    <div
+                      role="button"
+                      tabIndex={0}
+                      aria-expanded={isOpen}
+                      onClick={() => toggleBio(member.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          toggleBio(member.id);
+                        }
+                      }}
+                      className="relative aspect-[4/4.35] rounded-2xl overflow-hidden bg-[#4A5564] border border-white/10 shadow-[0_24px_48px_-24px_rgba(0,0,0,0.6)] cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    >
+                      <Image
+                        src={member.image}
+                        alt={member.name}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 400px"
+                        className={`object-cover object-top transition-all duration-500 ${
+                          isOpen
+                            ? "scale-105 blur-sm opacity-35"
+                            : "group-hover:scale-[1.03]"
+                        }`}
+                      />
+
+                      {/* Subtle Arrow Cue in Corner */}
+                      <span
+                        aria-hidden="true"
+                        className={`absolute top-4 right-4 z-20 w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md transition-all duration-300 ${
+                          isOpen
+                            ? "bg-white text-[#031A4D]"
+                            : "bg-[#021542]/55 text-white border border-white/20 opacity-85 group-hover:opacity-100 group-hover:bg-white group-hover:text-[#031A4D]"
+                        }`}
+                      >
+                        {isOpen ? (
+                          <CloseIcon className="w-4 h-4" />
+                        ) : (
+                          <ArrowRightIcon className="w-4 h-4" />
+                        )}
+                      </span>
+
+                      {/* Experience and Qualifications Overlay (matches video 00:26–00:28) */}
+                      <div
+                        className={`absolute inset-0 z-10 bg-[#051B4D]/92 backdrop-blur-md p-7 flex flex-col justify-center transition-all duration-400 ease-out ${
+                          isOpen
+                            ? "opacity-100 translate-y-0"
+                            : "opacity-0 translate-y-3 pointer-events-none"
+                        }`}
+                      >
+                        <h4 className="text-[19px] font-medium leading-snug text-white">
+                          {content.experienceTitle}
+                        </h4>
+                        <ul className="mt-5 space-y-3.5 text-[13.5px] leading-[1.6] text-white/85">
+                          {member.qualifications.map((item, qIdx) => (
+                            <li key={qIdx} className="flex items-start gap-2.5">
+                              <span className="mt-2 w-1.5 h-1.5 rounded-full bg-blue-300 shrink-0" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+
+                    {/* Executive Name & Title Below Card */}
+                    <div className="mt-4 flex items-start justify-between gap-4">
+                      <div>
+                        <h3 className="text-[18px] font-medium text-white">
+                          {member.name}
+                        </h3>
+                        <p className="mt-0.5 text-[13.5px] text-white/65">
+                          {member.role}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => toggleBio(member.id)}
+                        className="mt-1 text-[12px] font-medium text-blue-200/80 hover:text-white transition-colors cursor-pointer"
+                      >
+                        {isOpen ? "Close" : "Bio"}
+                      </button>
+                    </div>
+                  </div>
+                </RevealOnScroll>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

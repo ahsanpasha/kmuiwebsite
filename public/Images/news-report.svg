@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D7C7A9"/>
+      <stop offset="55%" stop-color="#B99F78"/>
+      <stop offset="100%" stop-color="#8C734B"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="200" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7EFE0" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F7EFE0" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g stroke="url(#wave)" stroke-width="1.6" fill="none">
+    <path d="M-40 310 C 160 220, 320 430, 560 320 C 690 260, 770 290, 840 340"/>
+    <path d="M-40 330 C 160 240, 320 450, 560 340 C 690 280, 770 310, 840 360"/>
+    <path d="M-40 350 C 160 260, 320 470, 560 360 C 690 300, 770 330, 840 380"/>
+    <path d="M-40 370 C 160 280, 320 490, 560 380 C 690 320, 770 350, 840 400"/>
+    <path d="M-40 390 C 160 300, 320 510, 560 400 C 690 340, 770 370, 840 420"/>
+    <path d="M-40 410 C 160 320, 320 530, 560 420 C 690 360, 770 390, 840 440"/>
+    <path d="M-40 430 C 160 340, 320 550, 560 440 C 690 380, 770 410, 840 460"/>
+    <path d="M-40 450 C 160 360, 320 570, 560 460 C 690 400, 770 430, 840 480"/>
+    <path d="M-40 470 C 160 380, 320 590, 560 480 C 690 420, 770 450, 840 500"/>
+    <path d="M-40 490 C 160 400, 320 610, 560 500 C 690 440, 770 470, 840 520"/>
+    <path d="M-40 510 C 160 420, 320 630, 560 520 C 690 460, 770 490, 840 540"/>
+    <path d="M-40 530 C 160 440, 320 650, 560 540 C 690 480, 770 510, 840 560"/>
+    <path d="M-40 550 C 160 460, 320 670, 560 560 C 690 500, 770 530, 840 580"/>
+  </g>
+  <text x="64" y="136" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="60" font-weight="300" letter-spacing="8">ANNUAL</text>
+  <text x="64" y="208" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="60" font-weight="300" letter-spacing="8">REPORT</text>
+</svg>

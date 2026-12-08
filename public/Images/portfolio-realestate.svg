@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 720" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#356BB3"/>
+      <stop offset="50%" stop-color="#6B9FD4"/>
+      <stop offset="100%" stop-color="#C8DFEE"/>
+    </linearGradient>
+    <linearGradient id="glass1" x1="180" y1="120" x2="430" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7F2FA"/>
+      <stop offset="50%" stop-color="#87B5DC"/>
+      <stop offset="100%" stop-color="#1E4378"/>
+    </linearGradient>
+    <linearGradient id="glass2" x1="430" y1="180" x2="640" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1C3F72"/>
+      <stop offset="100%" stop-color="#0B2147"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="720" fill="url(#sky)"/>
+  <circle cx="140" cy="180" r="180" fill="#FFFFFF" opacity="0.08"/>
+  <!-- Left secondary tower -->
+  <polygon points="80,720 80,290 210,235 210,720" fill="#17386A"/>
+  <polygon points="210,720 210,235 270,260 270,720" fill="#2A5899"/>
+  <!-- Main landmark tower -->
+  <polygon points="220,720 220,165 445,105 445,720" fill="url(#glass1)"/>
+  <polygon points="445,720 445,105 635,190 635,720" fill="url(#glass2)"/>
+  <!-- Architectural grid lines -->
+  <g stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.5">
+    <line x1="220" y1="215" x2="445" y2="165"/><line x1="220" y1="265" x2="445" y2="215"/>
+    <line x1="220" y1="315" x2="445" y2="265"/><line x1="220" y1="365" x2="445" y2="315"/>
+    <line x1="220" y1="415" x2="445" y2="365"/><line x1="220" y1="465" x2="445" y2="415"/>
+    <line x1="220" y1="515" x2="445" y2="465"/><line x1="220" y1="565" x2="445" y2="515"/>
+    <line x1="220" y1="615" x2="445" y2="565"/><line x1="220" y1="665" x2="445" y2="615"/>
+    <line x1="275" y1="150" x2="275" y2="720"/><line x1="330" y1="135" x2="330" y2="720"/>
+    <line x1="388" y1="120" x2="388" y2="720"/>
+  </g>
+  <g stroke="#9CC2E8" stroke-opacity="0.22" stroke-width="1.5">
+    <line x1="445" y1="165" x2="635" y2="245"/><line x1="445" y1="215" x2="635" y2="295"/>
+    <line x1="445" y1="265" x2="635" y2="345"/><line x1="445" y1="315" x2="635" y2="395"/>
+    <line x1="445" y1="365" x2="635" y2="445"/><line x1="445" y1="415" x2="635" y2="495"/>
+    <line x1="445" y1="465" x2="635" y2="545"/><line x1="445" y1="515" x2="635" y2="595"/>
+    <line x1="508" y1="133" x2="508" y2="720"/><line x1="572" y1="162" x2="572" y2="720"/>
+  </g>
+  <!-- Foreground lower podium -->
+  <rect x="615" y="420" width="145" height="300" fill="#0E2954"/>
+  <rect x="0" y="650" width="800" height="70" fill="#091D3E" opacity="0.6"/>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <defs>
+    <radialGradient id="studio" cx="50%" cy="34%" r="65%">
+      <stop offset="0%" stop-color="#838F9E"/>
+      <stop offset="100%" stop-color="#475362"/>
+    </radialGradient>
+    <linearGradient id="suit" x1="0" y1="420" x2="0" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#27364B"/>
+      <stop offset="100%" stop-color="#131D2B"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="720" fill="url(#studio)"/>
+  <path d="M95 720 L125 535 C140 485 205 462 248 456 L300 540 L352 456 C395 462 460 485 475 535 L505 720 Z" fill="url(#suit)"/>
+  <polygon points="248,456 300,585 352,456" fill="#F8FAFC"/>
+  <polygon points="286,472 314,472 310,590 300,602 290,590" fill="#3B233E"/>
+  <rect x="268" y="388" width="64" height="78" rx="22" fill="#1E293B" opacity="0.22"/>
+  <ellipse cx="300" cy="285" rx="88" ry="108" fill="#0F172A" opacity="0.24"/>
+  <circle cx="300" cy="285" r="56" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
+  <text x="300" y="302" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.88" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="500" letter-spacing="4">ND</text>
+</svg>

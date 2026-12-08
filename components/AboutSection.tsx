@@ -1,0 +1,138 @@
+"use client";
+
+import React from "react";
+import Image from "next/image";
+import { SiteContent } from "@/lib/site-data";
+import { ArrowUpRightIcon, MissionTargetIcon, VisionEyeIcon } from "./Icons";
+import { RevealOnScroll } from "./RevealOnScroll";
+
+interface AboutSectionProps {
+  content: SiteContent["about"];
+  onDiscoverMore: () => void;
+}
+
+export function AboutSection({ content, onDiscoverMore }: AboutSectionProps) {
+  return (
+    <section id="about" className="relative bg-white overflow-hidden">
+      <div className="max-w-[1320px] mx-auto px-6 md:px-10 pt-20 md:pt-28 pb-16 md:pb-24">
+        {/* Top Eyebrow */}
+        <RevealOnScroll>
+          <div className="inline-flex items-center gap-2 text-[13px] font-medium text-[#334155]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0A1629]" />
+            <span>{content.badge}</span>
+          </div>
+        </RevealOnScroll>
+
+        {/* Two-column editorial split */}
+        <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+          <RevealOnScroll className="lg:col-span-5 order-2 lg:order-1">
+            <div className="max-w-xs">
+              <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#64748B]">
+                {content.coreValuesLabel}
+              </p>
+              <p className="mt-2.5 text-[14px] leading-[1.6] text-[#1E293B]">
+                {content.coreValuesText}
+              </p>
+            </div>
+          </RevealOnScroll>
+
+          <RevealOnScroll delayMs={90} className="lg:col-span-7 order-1 lg:order-2">
+            <h2 className="text-[2rem] sm:text-[2.5rem] md:text-[2.85rem] font-normal tracking-[-0.025em] leading-[1.16] text-[#0A1629]">
+              {content.heading}
+            </h2>
+            <p className="mt-6 text-[15px] md:text-[16px] leading-[1.7] text-[#475569] max-w-2xl">
+              {content.description}
+            </p>
+            <button
+              type="button"
+              onClick={onDiscoverMore}
+              className="mt-7 inline-flex items-center gap-2 text-[14px] font-semibold text-[#0A1629] hover:text-[#1D4ED8] transition-colors group cursor-pointer"
+            >
+              <span>{content.discoverCta}</span>
+              <ArrowUpRightIcon className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </button>
+          </RevealOnScroll>
+        </div>
+
+        {/* Wide Architectural Upward Photograph */}
+        <RevealOnScroll delayMs={140} className="mt-14 md:mt-16">
+          <div className="relative w-full h-[280px] sm:h-[380px] md:h-[480px] rounded-2xl overflow-hidden bg-slate-100 shadow-[0_24px_60px_-28px_rgba(3,26,77,0.28)] group">
+            <Image
+              src="/Images/about-towers.jpg"
+              alt="Upward architectural perspective of modern corporate skyscrapers"
+              fill
+              sizes="(max-width: 1320px) 100vw, 1320px"
+              className="object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
+            />
+          </div>
+        </RevealOnScroll>
+      </div>
+
+      {/* What We Stand For (Vision & Mission) + Architectural Curved Line Watermark */}
+      <div className="relative max-w-[1320px] mx-auto px-6 md:px-10 pt-8 md:pt-12 pb-20 md:pb-28">
+        {/* Decorative Architectural Line Art on Right */}
+        <svg
+          viewBox="0 0 420 260"
+          fill="none"
+          className="hidden lg:block pointer-events-none absolute right-0 top-6 w-[380px] h-[240px] text-[#B8C4D6]"
+          aria-hidden="true"
+        >
+          <path
+            d="M420 22H180C125 22 95 52 95 107V260"
+            stroke="currentColor"
+            strokeWidth="1.25"
+            opacity="0.7"
+          />
+          <path
+            d="M420 56H205C160 56 135 81 135 126V260"
+            stroke="currentColor"
+            strokeWidth="1.25"
+            opacity="0.55"
+          />
+          <path
+            d="M420 90H230C195 90 175 110 175 145V260"
+            stroke="currentColor"
+            strokeWidth="1.25"
+            opacity="0.4"
+          />
+        </svg>
+
+        <RevealOnScroll>
+          <h3 className="text-[2rem] md:text-[2.5rem] font-normal tracking-[-0.025em] text-[#0A1629]">
+            {content.standForHeading}
+          </h3>
+        </RevealOnScroll>
+
+        <div className="mt-10 md:mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12">
+          <RevealOnScroll delayMs={80} className="lg:col-span-4">
+            <div className="flex items-center gap-3.5">
+              <div className="w-10 h-10 rounded-lg bg-[#F1F5F9] border border-slate-200/80 flex items-center justify-center text-[#031A4D]">
+                <VisionEyeIcon className="w-5 h-5" />
+              </div>
+              <h4 className="text-[19px] font-medium text-[#0A1629]">
+                {content.visionTitle}
+              </h4>
+            </div>
+            <p className="mt-5 text-[14.5px] leading-[1.7] text-[#475569]">
+              {content.visionText}
+            </p>
+          </RevealOnScroll>
+
+          <RevealOnScroll delayMs={150} className="lg:col-span-4">
+            <div className="flex items-center gap-3.5">
+              <div className="w-10 h-10 rounded-lg bg-[#F1F5F9] border border-slate-200/80 flex items-center justify-center text-[#031A4D]">
+                <MissionTargetIcon className="w-5 h-5" />
+              </div>
+              <h4 className="text-[19px] font-medium text-[#0A1629]">
+                {content.missionTitle}
+              </h4>
+            </div>
+            <p className="mt-5 text-[14.5px] leading-[1.7] text-[#475569]">
+              {content.missionText}
+            </p>
+          </RevealOnScroll>
+        </div>
+      </div>
+    </section>
+  );
+}

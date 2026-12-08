@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 720" fill="none">
+  <defs>
+    <linearGradient id="finBg" x1="0" y1="0" x2="800" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D7E2EE"/>
+      <stop offset="100%" stop-color="#F2F6FA"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E4A8F"/>
+      <stop offset="100%" stop-color="#092147"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="720" fill="url(#finBg)"/>
+  <!-- Editorial analytics report sheets -->
+  <rect x="95" y="155" width="440" height="470" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="330" y="210" width="380" height="430" rx="18" fill="#F8FAFC" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="2"/>
+  <!-- Pie chart -->
+  <circle cx="240" cy="315" r="82" fill="#E2E8F0"/>
+  <path d="M240 315 L240 233 A82 82 0 1 1 168 355 Z" fill="#173F7A"/>
+  <path d="M240 315 L168 355 A82 82 0 0 1 240 233 Z" fill="#4E83C9"/>
+  <!-- Bar chart on right sheet -->
+  <rect x="385" y="455" width="40" height="125" rx="6" fill="#93B7E3"/>
+  <rect x="445" y="405" width="40" height="175" rx="6" fill="#4E83C9"/>
+  <rect x="505" y="345" width="40" height="235" rx="6" fill="#1E4A8F"/>
+  <rect x="565" y="285" width="40" height="295" rx="6" fill="url(#barGrad)"/>
+  <rect x="625" y="255" width="40" height="325" rx="6" fill="#092147"/>
+  <!-- Trend curve -->
+  <path d="M385 435 Q480 390 545 315 T660 235" stroke="#0F2D5E" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <circle cx="660" cy="235" r="7" fill="#0F2D5E"/>
+</svg>
