@@ -102,13 +102,20 @@ export function TimelineAndStatsSection({
   );
 
   return (
-    <section className="relative bg-[#021542] text-white overflow-hidden">
-      {/* Subtle Top Ambient Radial Glow */}
+    <section className="relative bg-[#1E2433] text-white overflow-hidden">
+      {/* Subtle Top Ambient Radial Glow in Royal Blue & Gold Rust */}
       <div
-        className="pointer-events-none absolute -top-40 right-0 w-[680px] h-[680px] rounded-full opacity-25 blur-3xl"
+        className="pointer-events-none absolute -top-40 right-0 w-[680px] h-[680px] rounded-full opacity-35 blur-3xl"
         style={{
           background:
-            "radial-gradient(circle, rgba(37, 99, 235, 0.35) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(36, 63, 138, 0.55) 0%, transparent 70%)",
+        }}
+      />
+      <div
+        className="pointer-events-none absolute bottom-10 -left-32 w-[520px] h-[520px] rounded-full opacity-20 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(182, 93, 50, 0.45) 0%, transparent 70%)",
         }}
       />
 
@@ -116,7 +123,7 @@ export function TimelineAndStatsSection({
       <div className="relative z-10 max-w-[1320px] mx-auto px-6 md:px-10 pt-20 md:pt-28 pb-16 md:pb-24">
         <RevealOnScroll>
           <div className="flex items-center justify-between gap-4">
-            <h2 className="text-[2rem] md:text-[2.5rem] font-normal tracking-[-0.025em] text-white">
+            <h2 className="text-[2rem] md:text-[2.5rem] font-medium tracking-[-0.025em] text-white">
               {timeline.heading}
             </h2>
 
@@ -125,7 +132,7 @@ export function TimelineAndStatsSection({
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous year"
-                className="w-10 h-10 rounded-lg bg-white/10 hover:bg-white/20 border border-white/10 flex items-center justify-center text-white transition-all cursor-pointer"
+                className="w-10 h-10 rounded-lg bg-[#243f8a]/40 hover:bg-[#b65d32] border border-[#8DA5D6]/25 flex items-center justify-center text-white transition-all cursor-pointer"
               >
                 <ArrowLeftIcon className="w-4 h-4" />
               </button>
@@ -133,7 +140,7 @@ export function TimelineAndStatsSection({
                 type="button"
                 onClick={handleNext}
                 aria-label="Next year"
-                className="w-10 h-10 rounded-lg bg-white/15 hover:bg-white/25 border border-white/15 flex items-center justify-center text-white transition-all cursor-pointer"
+                className="w-10 h-10 rounded-lg bg-[#243f8a]/70 hover:bg-[#b65d32] border border-[#8DA5D6]/35 flex items-center justify-center text-white transition-all cursor-pointer"
               >
                 <ArrowRightIcon className="w-4 h-4" />
               </button>
@@ -148,7 +155,7 @@ export function TimelineAndStatsSection({
             <div className="lg:col-span-4">
               <div
                 key={currentEntry.year}
-                className="text-[4.5rem] sm:text-[5.5rem] md:text-[6.5rem] font-light leading-none tracking-[-0.04em] text-white animate-fade-up"
+                className="text-[4.5rem] sm:text-[5.5rem] md:text-[6.5rem] font-semibold leading-none tracking-[-0.04em] text-white animate-fade-up"
               >
                 {currentEntry.year}
               </div>
@@ -165,8 +172,8 @@ export function TimelineAndStatsSection({
                     onClick={() => setActiveIndex(idx)}
                     className={`group flex flex-col items-center gap-3 px-2 py-1 transition-all cursor-pointer shrink-0 ${
                       isCurrent
-                        ? "text-white font-medium"
-                        : "text-white/45 hover:text-white/80"
+                        ? "text-white font-semibold"
+                        : "text-[#8DA5D6]/65 hover:text-white"
                     }`}
                   >
                     <span className="text-[14px] md:text-[15px] tabular-nums">
@@ -175,8 +182,8 @@ export function TimelineAndStatsSection({
                     <span
                       className={`w-[2px] transition-all duration-300 ${
                         isCurrent
-                          ? "h-4 bg-white"
-                          : "h-2.5 bg-white/25 group-hover:bg-white/60"
+                          ? "h-4 bg-[#b65d32]"
+                          : "h-2.5 bg-[#8DA5D6]/30 group-hover:bg-[#8DA5D6]"
                       }`}
                     />
                   </button>
@@ -186,19 +193,19 @@ export function TimelineAndStatsSection({
           </div>
 
           {/* Horizontal Timeline Rule with Active Glowing Node */}
-          <div className="relative h-[1px] w-full bg-white/18">
+          <div className="relative h-[1px] w-full bg-[#CCCCCC]/20">
             <div
-              className="absolute top-1/2 -translate-y-1/2 h-[2px] bg-gradient-to-r from-blue-400 to-white transition-all duration-500 ease-out"
+              className="absolute top-1/2 -translate-y-1/2 h-[2px] bg-gradient-to-r from-[#243f8a] via-[#8DA5D6] to-[#b65d32] transition-all duration-500 ease-out"
               style={{
                 width: `${((activeIndex + 1) / timeline.entries.length) * 100}%`,
               }}
             />
             <div
-              className="absolute top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_12px_3px_rgba(255,255,255,0.65)] transition-all duration-500 ease-out"
+              className="absolute top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-[#b65d32] ring-2 ring-white/80 shadow-[0_0_16px_4px_rgba(182,93,50,0.65)] transition-all duration-500 ease-out"
               style={{
                 left: `calc(${
                   ((activeIndex + 0.5) / timeline.entries.length) * 100
-                }% - 5px)`,
+                }% - 6px)`,
               }}
             />
           </div>
@@ -209,7 +216,7 @@ export function TimelineAndStatsSection({
               <p className="text-[15px] md:text-[16px] text-white/90 leading-relaxed">
                 {currentEntry.summary}
               </p>
-              <p className="mt-2 text-[14px] text-white/65">
+              <p className="mt-2.5 text-[14px] text-[#8DA5D6]">
                 {timeline.investmentsLabel}:{" "}
                 <span className="text-white font-semibold">
                   {currentEntry.investments}
@@ -217,13 +224,13 @@ export function TimelineAndStatsSection({
               </p>
             </div>
 
-            <div className="hidden md:flex items-center gap-2 text-[12px] text-white/45">
+            <div className="hidden md:flex items-center gap-2 text-[12px] text-[#8DA5D6]/70">
               {visibleTrackEntries.map((e) => (
                 <span
                   key={e.year}
-                  className={`px-2 py-0.5 rounded ${
+                  className={`px-2.5 py-1 rounded ${
                     e.year === currentEntry.year
-                      ? "bg-white/15 text-white"
+                      ? "bg-[#243f8a] text-white font-semibold border border-[#8DA5D6]/30"
                       : "bg-transparent"
                   }`}
                 >
@@ -242,34 +249,34 @@ export function TimelineAndStatsSection({
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <RevealOnScroll className="lg:col-span-5">
-            <div className="inline-flex items-center gap-2 text-[13px] font-medium text-white/75">
-              <span className="w-1.5 h-1.5 rounded-full bg-white" />
+            <div className="inline-flex items-center gap-2.5 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#8DA5D6]">
+              <span className="w-2 h-2 rounded-full bg-[#b65d32]" />
               <span>{stats.badge}</span>
             </div>
-            <h2 className="mt-5 text-[2.25rem] md:text-[2.85rem] font-normal tracking-[-0.03em] text-white">
+            <h2 className="mt-5 text-[2.25rem] md:text-[2.85rem] font-medium tracking-[-0.03em] text-white">
               {stats.heading}
             </h2>
           </RevealOnScroll>
 
           <RevealOnScroll delayMs={100} className="lg:col-span-7 space-y-5">
-            <p className="text-[15px] leading-[1.7] text-white/82">
+            <p className="text-[15px] leading-[1.75] text-[#CCCCCC]">
               {stats.p1}
             </p>
-            <p className="text-[15px] leading-[1.7] text-white/75">
+            <p className="text-[15px] leading-[1.75] text-[#8DA5D6]">
               {stats.p2}
             </p>
           </RevealOnScroll>
         </div>
 
-        {/* Hairline Divider & 5-Column KPI Grid */}
-        <div className="mt-16 pt-12 border-t border-white/15 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-6">
+        {/* Hairline Divider & 4-Column KPI Grid */}
+        <div className="mt-16 pt-12 border-t border-[#CCCCCC]/20 grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-8">
           {stats.items.map((item, idx) => (
             <RevealOnScroll key={item.id} delayMs={idx * 70}>
-              <div>
-                <div className="text-[2.25rem] sm:text-[2.75rem] xl:text-[3.1rem] font-light tracking-[-0.03em] text-white leading-none">
+              <div className="group border-t-2 border-[#8DA5D6]/20 hover:border-[#b65d32] pt-4 transition-colors">
+                <div className="text-[2.5rem] sm:text-[3rem] xl:text-[3.5rem] font-semibold tracking-[-0.03em] text-white leading-none">
                   <AnimatedCounter item={item} shouldAnimate={statsVisible} />
                 </div>
-                <p className="mt-3.5 text-[13px] text-white/68 leading-snug">
+                <p className="mt-3.5 text-[14px] font-medium text-[#8DA5D6] leading-snug">
                   {item.label}
                 </p>
               </div>

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { Language, SiteContent } from "@/lib/site-data";
-import { UzOmanLogo } from "./UzOmanLogo";
+import { KmLogo } from "./KmLogo";
 import { CloseIcon, MenuIcon } from "./Icons";
 
 interface NavbarProps {
@@ -71,8 +71,8 @@ export function Navbar({
       }`}
     >
       <div className="max-w-[1320px] mx-auto px-6 md:px-10 flex items-center justify-between gap-6">
-        <a href="#top" aria-label="UzOman Home" className="shrink-0">
-          <UzOmanLogo variant={scrolled ? "dark" : "light"} />
+        <a href="#top" aria-label="KMUI Home" className="shrink-0">
+          <KmLogo variant={scrolled ? "dark" : "light"} />
         </a>
 
         {/* Desktop Nav */}

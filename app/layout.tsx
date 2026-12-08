@@ -30,9 +30,9 @@ const montserrat = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "UzOman | Uzbek-Oman Investment Company",
+  title: "KMUI | KM Ustawana International",
   description:
-    "Uzbek-Oman Investment Company — a trusted partner in fostering economic growth and strengthening business ties between Uzbekistan and Oman.",
+    "KM Ustawana International (KMUI) — a diversified global business group building, managing, and scaling sustainable enterprises across e-commerce, hospitality, workspaces, digital ventures, and investments.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

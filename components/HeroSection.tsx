@@ -57,7 +57,7 @@ export function HeroSection({ content, onBecomePartner }: HeroSectionProps) {
           <div className="mb-6 flex items-center gap-3 animate-fade-up">
             <span className="h-[2px] w-10 bg-[#b65d32]" />
             <span className="text-[11.5px] font-semibold tracking-[0.2em] uppercase text-[#8DA5D6]">
-              Uzbekistan • Oman
+              {content.eyebrow}
             </span>
           </div>
 

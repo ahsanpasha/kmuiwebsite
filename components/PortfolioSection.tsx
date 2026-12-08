@@ -35,14 +35,14 @@ export function PortfolioSection({
       <div className="max-w-[1320px] mx-auto px-6 md:px-10">
         {/* Centered Header */}
         <RevealOnScroll className="text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 text-[13px] font-medium text-[#334155]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0A1629]" />
+          <div className="inline-flex items-center gap-2.5 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#243f8a]">
+            <span className="w-2 h-2 rounded-full bg-[#b65d32]" />
             <span>{content.badge}</span>
           </div>
 
-          <h2 className="mt-6 text-[2.1rem] sm:text-[2.75rem] md:text-[3.35rem] font-normal tracking-[-0.03em] leading-[1.15]">
-            <span className="block text-[#031A4D]">{content.headingPart1}</span>
-            <span className="block bg-gradient-to-r from-[#2D5089] via-[#5172A6] to-[#6E89B4] bg-clip-text text-transparent">
+          <h2 className="mt-6 text-[2.1rem] sm:text-[2.75rem] md:text-[3.35rem] font-medium tracking-[-0.03em] leading-[1.15]">
+            <span className="block text-[#1E2433]">{content.headingPart1}</span>
+            <span className="block bg-gradient-to-r from-[#243f8a] via-[#4568B5] to-[#b65d32] bg-clip-text text-transparent">
               {content.headingPart2}
             </span>
           </h2>
@@ -51,10 +51,10 @@ export function PortfolioSection({
             <button
               type="button"
               onClick={onExploreCases}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#031A4D] hover:bg-[#072B73] text-white text-[13.5px] font-medium shadow-[0_12px_26px_-10px_rgba(3,26,77,0.55)] transition-all duration-200 hover:-translate-y-0.5 group cursor-pointer"
+              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg bg-[#243f8a] hover:bg-[#1E2433] text-white text-[13.5px] font-semibold shadow-[0_14px_28px_-10px_rgba(36,63,138,0.5)] transition-all duration-200 hover:-translate-y-0.5 group cursor-pointer"
             >
               <span>{content.cta}</span>
-              <ArrowUpRightIcon className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRightIcon className="w-4 h-4 text-[#8DA5D6] group-hover:text-[#b65d32] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
           </div>
         </RevealOnScroll>
@@ -90,7 +90,7 @@ export function PortfolioSection({
                           );
                         }
                       }}
-                      className="group relative h-[320px] sm:h-[360px] rounded-2xl overflow-hidden bg-[#17366E] shadow-[0_18px_45px_-25px_rgba(3,26,77,0.35)] cursor-pointer select-none focus:outline-none focus:ring-2 focus:ring-[#031A4D]"
+                      className="group relative h-[320px] sm:h-[360px] rounded-2xl overflow-hidden bg-[#1E2433] border border-[#CCCCCC]/45 shadow-[0_22px_48px_-26px_rgba(30,36,51,0.45)] cursor-pointer select-none focus:outline-none focus:ring-2 focus:ring-[#243f8a]"
                     >
                       {/* Background Photo / Sector Artwork */}
                       <Image
@@ -106,13 +106,13 @@ export function PortfolioSection({
                         className={`absolute inset-0 transition-opacity duration-400 ${
                           isActive
                             ? "opacity-0"
-                            : "bg-gradient-to-b from-[#061A40]/65 via-[#061A40]/15 to-transparent group-hover:opacity-0"
+                            : "bg-gradient-to-b from-[#1E2433]/75 via-[#243f8a]/20 to-transparent group-hover:opacity-0"
                         }`}
                       />
 
-                      {/* Rich Navy Case Study Hover / Active Overlay (matches video 00:13) */}
+                      {/* Rich Royal Blue & Charcoal Case Study Overlay */}
                       <div
-                        className={`absolute inset-0 bg-[#1B3A70]/95 p-7 flex flex-col justify-between transition-all duration-400 ease-out ${
+                        className={`absolute inset-0 bg-gradient-to-br from-[#243f8a]/95 via-[#1E2433]/96 to-[#1E2433]/98 p-7 flex flex-col justify-between transition-all duration-400 ease-out ${
                           isActive
                             ? "opacity-100 translate-y-0"
                             : "opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0"
@@ -120,21 +120,21 @@ export function PortfolioSection({
                       >
                         <div>
                           <div className="flex items-start justify-between gap-3">
-                            <h3 className="text-white text-[21px] font-medium leading-snug whitespace-pre-line">
+                            <h3 className="text-white text-[21px] font-semibold leading-snug whitespace-pre-line">
                               {item.title}
                             </h3>
-                            <span className="shrink-0 inline-flex items-center px-2.5 py-1 rounded-full bg-white/12 text-[11px] font-medium text-blue-100">
+                            <span className="shrink-0 inline-flex items-center px-2.5 py-1 rounded-full bg-[#b65d32]/25 border border-[#b65d32]/50 text-[11px] font-semibold text-white">
                               {item.sectorTag}
                             </span>
                           </div>
-                          <p className="mt-4 text-[13.5px] leading-[1.65] text-white/88">
+                          <p className="mt-4 text-[13.5px] leading-[1.65] text-[#CCCCCC]">
                             {item.description}
                           </p>
                         </div>
 
-                        <div className="pt-4 border-t border-white/15 flex items-center justify-between text-[12px] text-blue-100/90">
-                          <span className="font-medium">{item.keyMetric}</span>
-                          <ArrowUpRightIcon className="w-4 h-4 text-white/80" />
+                        <div className="pt-4 border-t border-[#8DA5D6]/25 flex items-center justify-between text-[12px] text-[#8DA5D6]">
+                          <span className="font-semibold text-white">{item.keyMetric}</span>
+                          <ArrowUpRightIcon className="w-4 h-4 text-[#b65d32]" />
                         </div>
                       </div>
 
@@ -146,7 +146,7 @@ export function PortfolioSection({
                             : "opacity-100 group-hover:opacity-0"
                         }`}
                       >
-                        <h3 className="text-white text-[21px] md:text-[22px] font-medium leading-snug whitespace-pre-line drop-shadow-sm">
+                        <h3 className="text-white text-[21px] md:text-[22px] font-semibold leading-snug whitespace-pre-line drop-shadow-sm">
                           {item.title}
                         </h3>
                       </div>

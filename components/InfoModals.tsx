@@ -49,20 +49,20 @@ export function InfoModals({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#021132]/70 backdrop-blur-sm animate-fade-up"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#1E2433]/75 backdrop-blur-sm animate-fade-up"
       onClick={onClose}
     >
       <div
         role="dialog"
         aria-modal="true"
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-2xl bg-white text-[#0A1629] shadow-2xl border border-slate-200 p-7 sm:p-10"
+        className="relative w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-2xl bg-white text-[#1E2433] shadow-[0_32px_72px_-20px_rgba(30,36,51,0.55)] border border-[#CCCCCC]/80 p-7 sm:p-10"
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close dialog"
-          className="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-[#0A1629] transition-colors cursor-pointer"
+          className="absolute top-5 right-5 w-9 h-9 rounded-full bg-[#F5F6F8] hover:bg-[#243f8a] hover:text-white border border-[#CCCCCC]/60 flex items-center justify-center text-[#1E2433] transition-colors cursor-pointer"
         >
           <CloseIcon className="w-4 h-4" />
         </button>
@@ -73,20 +73,20 @@ export function InfoModals({
               {modal.article.tags.map((t) => (
                 <span
                   key={t}
-                  className="px-3 py-1 rounded-full bg-slate-100 text-[12px] font-medium text-[#475569]"
+                  className="px-3 py-1 rounded-full bg-[#243f8a]/[0.08] border border-[#8DA5D6]/40 text-[12px] font-semibold text-[#243f8a]"
                 >
                   {t}
                 </span>
               ))}
             </div>
-            <h2 className="mt-4 text-[1.6rem] sm:text-[2rem] font-medium leading-tight text-[#0A1629]">
+            <h2 className="mt-4 text-[1.6rem] sm:text-[2rem] font-semibold leading-tight text-[#1E2433]">
               {modal.article.title}
             </h2>
-            <div className="mt-3 text-[13px] text-[#64748B] flex items-center gap-4">
+            <div className="mt-3 text-[13px] text-[#1E2433]/60 font-medium flex items-center gap-4">
               <span>{modal.article.date}</span>
               <span>{modal.article.readTime}</span>
             </div>
-            <div className="mt-6 relative aspect-[16/9] rounded-xl overflow-hidden bg-slate-100">
+            <div className="mt-6 relative aspect-[16/9] rounded-xl overflow-hidden bg-[#F5F6F8] border border-[#CCCCCC]/60">
               <Image
                 src={modal.article.image}
                 alt={modal.article.title}
@@ -95,7 +95,7 @@ export function InfoModals({
                 className="object-cover"
               />
             </div>
-            <div className="mt-7 space-y-4 text-[15px] leading-[1.75] text-[#334155]">
+            <div className="mt-7 space-y-4 text-[15px] leading-[1.75] text-[#1E2433]/80">
               {modal.article.body.map((para, idx) => (
                 <p key={idx}>{para}</p>
               ))}
@@ -105,22 +105,22 @@ export function InfoModals({
 
         {modal.type === "news-all" && (
           <div>
-            <h2 className="text-[1.8rem] font-medium text-[#0A1629]">
+            <h2 className="text-[1.8rem] font-semibold text-[#1E2433]">
               {isRu ? "Все новости и публикации" : "All News & Publications"}
             </h2>
-            <p className="mt-2 text-[14px] text-[#64748B]">
+            <p className="mt-2 text-[14px] text-[#1E2433]/65">
               {isRu
-                ? "Последние события и отчеты UzOman."
-                : "Latest corporate announcements, investments, and annual reports."}
+                ? "Последние события и инициативы KMUI."
+                : "Latest corporate announcements, ventures, and international expansion updates."}
             </p>
             <div className="mt-7 space-y-5">
               {modal.articles.map((article) => (
                 <div
                   key={article.id}
                   onClick={() => onOpenArticle(article)}
-                  className="flex flex-col sm:flex-row gap-5 p-4 rounded-xl border border-slate-200 hover:border-[#031A4D] transition-colors cursor-pointer group"
+                  className="flex flex-col sm:flex-row gap-5 p-4 rounded-xl border border-[#CCCCCC]/75 hover:border-[#243f8a] transition-colors cursor-pointer group"
                 >
-                  <div className="relative w-full sm:w-44 aspect-[16/10] rounded-lg overflow-hidden shrink-0 bg-slate-100">
+                  <div className="relative w-full sm:w-44 aspect-[16/10] rounded-lg overflow-hidden shrink-0 bg-[#F5F6F8]">
                     <Image
                       src={article.image}
                       alt={article.title}
@@ -131,13 +131,13 @@ export function InfoModals({
                   </div>
                   <div className="flex flex-col justify-between">
                     <div>
-                      <span className="text-[12px] text-[#64748B]">
+                      <span className="text-[12px] font-medium text-[#b65d32]">
                         {article.date} • {article.readTime}
                       </span>
-                      <h3 className="mt-1 text-[17px] font-medium text-[#0A1629] group-hover:text-[#031A4D]">
+                      <h3 className="mt-1 text-[17px] font-semibold text-[#1E2433] group-hover:text-[#243f8a]">
                         {article.title}
                       </h3>
-                      <p className="mt-1.5 text-[13.5px] text-[#475569]">
+                      <p className="mt-1.5 text-[13.5px] text-[#1E2433]/75">
                         {article.excerpt}
                       </p>
                     </div>
@@ -150,32 +150,32 @@ export function InfoModals({
 
         {modal.type === "cases" && (
           <div>
-            <h2 className="text-[1.8rem] font-medium text-[#0A1629]">
-              {isRu ? "Инвестиционные кейсы UzOman" : "UzOman Portfolio Case Studies"}
+            <h2 className="text-[1.8rem] font-semibold text-[#1E2433]">
+              {isRu ? "Портфель проектов KMUI" : "KMUI Portfolio Sectors"}
             </h2>
-            <p className="mt-2 text-[14px] text-[#64748B]">
+            <p className="mt-2 text-[14px] text-[#1E2433]/65">
               {isRu
-                ? "Ключевые секторы и стратегические активы под управлением."
-                : "Six high-impact sectors driving sustainable economic growth across Uzbekistan."}
+                ? "Шесть ключевых направлений, формирующих международный рост группы."
+                : "Six core verticals driving sustainable growth across Pakistan, the United Kingdom, and the United States."}
             </p>
             <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
               {modal.items.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-xl border border-slate-200 p-5 bg-[#F8FAFC]"
+                  className="rounded-xl border border-[#CCCCCC]/75 p-5 bg-[#F8F9FC] hover:border-[#8DA5D6] transition-colors"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#1D4ED8]">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#b65d32]">
                       {item.sectorTag}
                     </span>
-                    <span className="text-[11.5px] font-medium text-[#475569]">
+                    <span className="text-[11.5px] font-semibold text-[#243f8a]">
                       {item.keyMetric}
                     </span>
                   </div>
-                  <h3 className="mt-2 text-[17px] font-medium text-[#0A1629]">
+                  <h3 className="mt-2 text-[17px] font-semibold text-[#1E2433]">
                     {item.title.replace("\n", " ")}
                   </h3>
-                  <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#475569]">
+                  <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#1E2433]/75">
                     {item.description}
                   </p>
                 </div>
@@ -186,43 +186,49 @@ export function InfoModals({
 
         {modal.type === "about" && (
           <div>
-            <span className="text-[12px] font-semibold uppercase tracking-widest text-[#1D4ED8]">
-              {isRu ? "О КОМПАНИИ" : "INSTITUTIONAL OVERVIEW"}
+            <span className="text-[12px] font-semibold uppercase tracking-widest text-[#b65d32]">
+              {isRu ? "О ГРУППЕ" : "GROUP OVERVIEW"}
             </span>
-            <h2 className="mt-2 text-[1.85rem] font-medium text-[#0A1629]">
+            <h2 className="mt-2 text-[1.85rem] font-semibold text-[#1E2433]">
               {isRu
-                ? "Узбекско-Оманская Инвестиционная Компания"
-                : "Uzbek-Oman Investment Company"}
+                ? "KM Ustawana International (KMUI)"
+                : "KM Ustawana International (KMUI)"}
             </h2>
-            <div className="mt-5 space-y-4 text-[14.5px] leading-[1.75] text-[#475569]">
+            <div className="mt-5 space-y-4 text-[14.5px] leading-[1.75] text-[#1E2433]/75">
               <p>
                 {isRu
-                  ? "Созданная в 2010 году при участии Фонда реконструкции и развития Республики Узбекистан (ФРРУ) и Инвестиционного управления Омана (OIA), компания UzOman выступает мостом между суверенным капиталом Персидского залива и растущим частным сектором Узбекистана."
-                  : "Founded in 2010 as a bilateral sovereign partnership between the Uzbekistan Fund for Reconstruction & Development (UFRD) and Oman Investment Authority (OIA), UzOman serves as a flagship institutional private equity investor in Uzbekistan."}
+                  ? "KM Ustawana International (KMUI) — диверсифицированная бизнес-группа с операциями в различных отраслях и на международных рынках: глобальная электронная коммерция, гостеприимство, рабочие пространства, цифровые и лайфстайл-проекты."
+                  : "KM Ustawana International (KMUI) is a diversified business group with operations and interests across multiple industries and international markets. We build, manage, and grow businesses through strategic investments, partnerships, and disciplined execution."}
               </p>
               <p>
                 {isRu
-                  ? "Мы придерживаемся строгих международных стандартов корпоративного управления, ESG и финансовой прозрачности, создавая долгосрочную стоимость для акционеров и общества."
-                  : "With US $300 million in committed capital and over US $270 million in Net Asset Value, our team partners with category-leading founders and industrial operators under strict international governance and ESG standards."}
+                  ? "Имея присутствие в Пакистане, Великобритании и США и 6 глобальных офисов, мы объединяем команду из более чем 100 специалистов и свыше 10 лет опыта."
+                  : "Our portfolio spans global e-commerce, hospitality, workspaces, digital ventures, and lifestyle businesses, supported by professional consultancy and investment management services across Pakistan, the United Kingdom, and the United States."}
               </p>
             </div>
-            <div className="mt-7 grid grid-cols-3 gap-4 pt-6 border-t border-slate-200">
+            <div className="mt-7 grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-[#CCCCCC]/75">
               <div>
-                <p className="text-2xl font-light text-[#031A4D]">2010</p>
-                <p className="text-[12px] text-[#64748B]">
-                  {isRu ? "Год основания" : "Established"}
+                <p className="text-2xl font-semibold text-[#243f8a]">10+</p>
+                <p className="text-[12px] text-[#1E2433]/65">
+                  {isRu ? "Проектов" : "Projects"}
                 </p>
               </div>
               <div>
-                <p className="text-2xl font-light text-[#031A4D]">$300M</p>
-                <p className="text-[12px] text-[#64748B]">
-                  {isRu ? "Уставный капитал" : "Committed Capital"}
+                <p className="text-2xl font-semibold text-[#b65d32]">100+</p>
+                <p className="text-[12px] text-[#1E2433]/65">
+                  {isRu ? "Специалистов" : "People"}
                 </p>
               </div>
               <div>
-                <p className="text-2xl font-light text-[#031A4D]">6</p>
-                <p className="text-[12px] text-[#64748B]">
-                  {isRu ? "Секторов" : "Core Sectors"}
+                <p className="text-2xl font-semibold text-[#243f8a]">10+</p>
+                <p className="text-[12px] text-[#1E2433]/65">
+                  {isRu ? "Лет опыта" : "Years Experience"}
+                </p>
+              </div>
+              <div>
+                <p className="text-2xl font-semibold text-[#b65d32]">6</p>
+                <p className="text-[12px] text-[#1E2433]/65">
+                  {isRu ? "Офисов в мире" : "Global Offices"}
                 </p>
               </div>
             </div>
@@ -231,32 +237,32 @@ export function InfoModals({
 
         {modal.type === "partner" && (
           <div>
-            <span className="text-[12px] font-semibold uppercase tracking-widest text-[#1D4ED8]">
-              {isRu ? "ПАРТНЕРСТВО" : "INVESTMENT MANDATE"}
+            <span className="text-[12px] font-semibold uppercase tracking-widest text-[#b65d32]">
+              {isRu ? "ПАРТНЕРСТВО" : "STRATEGIC PARTNERSHIPS"}
             </span>
-            <h2 className="mt-2 text-[1.85rem] font-medium text-[#0A1629]">
-              {isRu ? "Стать партнером UzOman" : "Become a Strategic Partner"}
+            <h2 className="mt-2 text-[1.85rem] font-semibold text-[#1E2433]">
+              {isRu ? "Стать партнером KMUI" : "Become a Strategic Partner"}
             </h2>
-            <p className="mt-3 text-[14.5px] leading-[1.7] text-[#475569]">
+            <p className="mt-3 text-[14.5px] leading-[1.7] text-[#1E2433]/75">
               {isRu
-                ? "Мы рассматриваем инвестиционные проекты и соинвестиции в сферах логистики, коммерческой недвижимости, ритейла, финансовых услуг, гостиничного бизнеса и образования."
-                : "UzOman partners with growth-stage enterprises, institutional co-investors, and regional operators seeking long-term equity capital and strategic governance across Uzbekistan."}
+                ? "Мы развиваем стратегические партнерства и совместные предприятия в сферах глобального e-commerce, ресторанных франшиз, бренд-партнерств, консалтинга и международной экспансии."
+                : "KMUI collaborates with ambitious founders, global consumer brands, and franchise operators seeking strategic capital, operational consultancy, and international expansion."}
             </p>
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-4 rounded-xl bg-[#F4F6F9]">
-                <p className="text-[12px] font-semibold text-[#031A4D]">
-                  {isRu ? "Типовой чек" : "Target Equity Ticket"}
+              <div className="p-4 rounded-xl bg-[#F8F9FC] border border-[#CCCCCC]/70">
+                <p className="text-[12px] font-semibold text-[#243f8a]">
+                  {isRu ? "Международные рынки" : "International Presence"}
                 </p>
-                <p className="mt-1 text-[14px] text-[#475569]">
-                  US $5M – US $35M
+                <p className="mt-1 text-[14px] font-medium text-[#1E2433]">
+                  Pakistan • United Kingdom • United States
                 </p>
               </div>
-              <div className="p-4 rounded-xl bg-[#F4F6F9]">
-                <p className="text-[12px] font-semibold text-[#031A4D]">
-                  {isRu ? "Горизонт инвестиций" : "Investment Horizon"}
+              <div className="p-4 rounded-xl bg-[#F8F9FC] border border-[#CCCCCC]/70">
+                <p className="text-[12px] font-semibold text-[#243f8a]">
+                  {isRu ? "Модель сотрудничества" : "Partnership Focus"}
                 </p>
-                <p className="mt-1 text-[14px] text-[#475569]">
-                  {isRu ? "Долгосрочный рост (5–8+ лет)" : "Long-term growth (5–8+ years)"}
+                <p className="mt-1 text-[14px] font-medium text-[#1E2433]">
+                  {isRu ? "Совместные предприятия и рост" : "Joint Ventures, Advisory & Scale"}
                 </p>
               </div>
             </div>
@@ -266,9 +272,9 @@ export function InfoModals({
                 onClose();
                 onJumpToContact();
               }}
-              className="mt-7 inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#031A4D] hover:bg-[#062973] text-white text-[14px] font-medium cursor-pointer"
+              className="mt-7 inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#243f8a] hover:bg-[#b65d32] text-white text-[14px] font-semibold transition-colors cursor-pointer"
             >
-              <span>{isRu ? "Перейти к форме заявки" : "Submit Investment Inquiry"}</span>
+              <span>{isRu ? "Перейти к форме заявки" : "Submit Partnership Inquiry"}</span>
               <ArrowUpRightIcon className="w-4 h-4" />
             </button>
           </div>
@@ -276,41 +282,41 @@ export function InfoModals({
 
         {modal.type === "career" && (
           <div>
-            <span className="text-[12px] font-semibold uppercase tracking-widest text-[#1D4ED8]">
-              {isRu ? "КАРЬЕРА" : "CAREERS AT UZOMAN"}
+            <span className="text-[12px] font-semibold uppercase tracking-widest text-[#b65d32]">
+              {isRu ? "КАРЬЕРА" : "CAREERS AT KMUI"}
             </span>
-            <h2 className="mt-2 text-[1.85rem] font-medium text-[#0A1629]">
+            <h2 className="mt-2 text-[1.85rem] font-semibold text-[#1E2433]">
               {isRu ? "Присоединяйтесь к нашей команде" : "Build Your Career With Us"}
             </h2>
-            <p className="mt-3 text-[14.5px] leading-[1.7] text-[#475569]">
+            <p className="mt-3 text-[14.5px] leading-[1.7] text-[#1E2433]/75">
               {isRu
-                ? "Мы приглашаем амбициозных аналитиков, специалистов по M&A, финансам и корпоративному праву в наш офис в Ташкенте."
-                : "We seek analytical, driven professionals across private equity, corporate finance, legal structuring, and portfolio operations in Tashkent."}
+                ? "Мы объединяем более 100 специалистов в 6 международных офисах в Пакистане, Великобритании и США."
+                : "Join our 100+ person team across 6 global offices in Pakistan, the United Kingdom, and the United States across digital commerce, investment management, hospitality, and consultancy."}
             </p>
             <div className="mt-6 space-y-3">
               {[
                 {
                   role: isRu
-                    ? "Инвестиционный аналитик (Private Equity)"
-                    : "Investment Analyst — Private Equity",
-                  loc: "Tashkent, Full-time",
+                    ? "Менеджер по глобальному E-Commerce"
+                    : "Global E-Commerce & Brand Growth Lead",
+                  loc: "PK / UK / US — Full-time",
                 },
                 {
                   role: isRu
-                    ? "Менеджер по корпоративному управлению"
-                    : "Portfolio Finance & Reporting Manager",
-                  loc: "Tashkent, Full-time",
+                    ? "Консультант по инвестициям и стратегии"
+                    : "Investment & Business Consultancy Associate",
+                  loc: "International Offices — Full-time",
                 },
               ].map((job) => (
                 <div
                   key={job.role}
-                  className="p-4 rounded-xl border border-slate-200 flex items-center justify-between gap-4"
+                  className="p-4 rounded-xl border border-[#CCCCCC]/75 hover:border-[#8DA5D6] flex items-center justify-between gap-4 transition-colors"
                 >
                   <div>
-                    <p className="font-medium text-[15px] text-[#0A1629]">
+                    <p className="font-semibold text-[15px] text-[#1E2433]">
                       {job.role}
                     </p>
-                    <p className="text-[12.5px] text-[#64748B]">{job.loc}</p>
+                    <p className="text-[12.5px] text-[#1E2433]/60">{job.loc}</p>
                   </div>
                   <button
                     type="button"
@@ -318,7 +324,7 @@ export function InfoModals({
                       onClose();
                       onJumpToContact();
                     }}
-                    className="px-4 py-2 rounded-lg bg-[#F1F5F9] hover:bg-[#031A4D] hover:text-white text-[12.5px] font-semibold text-[#031A4D] transition-colors cursor-pointer"
+                    className="px-4 py-2 rounded-lg bg-[#243f8a]/10 hover:bg-[#243f8a] hover:text-white text-[12.5px] font-semibold text-[#243f8a] transition-colors cursor-pointer"
                   >
                     {isRu ? "Откликнуться" : "Apply"}
                   </button>
@@ -330,14 +336,14 @@ export function InfoModals({
 
         {modal.type === "privacy" && (
           <div>
-            <h2 className="text-[1.75rem] font-medium text-[#0A1629]">
+            <h2 className="text-[1.75rem] font-semibold text-[#1E2433]">
               {isRu ? "Политика конфиденциальности" : "Privacy Policy"}
             </h2>
-            <div className="mt-4 space-y-3.5 text-[14px] leading-relaxed text-[#475569]">
+            <div className="mt-4 space-y-3.5 text-[14px] leading-relaxed text-[#1E2433]/75">
               <p>
                 {isRu
-                  ? "ООО «Узбекско-Оманская Инвестиционная Компания» уважает вашу конфиденциальность и обрабатывает контактные данные исключительно для рассмотрения деловых запросов."
-                  : "Uzbek-Oman Investment Company LLC respects your privacy. Any information submitted via our contact forms is used solely to review partnership, investor relations, or recruitment inquiries."}
+                  ? "KM Ustawana International (KMUI) уважает вашу конфиденциальность и использует контактные данные исключительно для рассмотрения деловых запросов."
+                  : "KM Ustawana International (KMUI) respects your privacy. Any information submitted via our contact forms is used solely to review partnership, consultancy, investment, or recruitment inquiries."}
               </p>
               <p>
                 {isRu
