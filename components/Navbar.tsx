@@ -3,20 +3,19 @@
 import React, { useEffect, useState } from "react";
 import { Language, SiteContent } from "@/lib/site-data";
 import { KmLogo } from "./KmLogo";
-import { CloseIcon, MenuIcon } from "./Icons";
+import { ArrowUpRightIcon, CloseIcon, MenuIcon } from "./Icons";
 
 interface NavbarProps {
   content: SiteContent["nav"];
   lang: Language;
   onLanguageChange: (lang: Language) => void;
-  onOpenModal: (modal: "partner" | "career") => void;
+  onOpenModal?: (modal: "partner" | "career") => void;
 }
 
 export function Navbar({
   content,
   lang,
   onLanguageChange,
-  onOpenModal,
 }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -31,34 +30,14 @@ export function Navbar({
   }, []);
 
   const navLinks = [
-    { label: content.about, href: "#about", type: "anchor" as const },
-    { label: content.portfolio, href: "#portfolio", type: "anchor" as const },
-    { label: content.news, href: "#news", type: "anchor" as const },
-    { label: content.career, href: "#career", type: "modal-career" as const },
-    { label: content.contact, href: "#contact", type: "anchor" as const },
-    {
-      label: content.becomePartner,
-      href: "#partner",
-      type: "modal-partner" as const,
-    },
+    { label: content.about, href: "#about" },
+    { label: content.portfolio, href: "#portfolio" },
+    { label: content.ventures, href: "#ventures" },
+    { label: content.investors, href: "#investors" },
+    { label: content.news, href: "#news" },
   ];
 
-  const handleNavClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    item: (typeof navLinks)[number]
-  ) => {
-    if (item.type === "modal-career") {
-      e.preventDefault();
-      setMobileOpen(false);
-      onOpenModal("career");
-      return;
-    }
-    if (item.type === "modal-partner") {
-      e.preventDefault();
-      setMobileOpen(false);
-      onOpenModal("partner");
-      return;
-    }
+  const handleLinkClick = () => {
     setMobileOpen(false);
   };
 
@@ -67,7 +46,7 @@ export function Navbar({
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
           ? "bg-white/95 backdrop-blur-md border-b border-[#CCCCCC]/70 shadow-[0_10px_32px_-14px_rgba(30,36,51,0.16)] py-3.5"
-          : "bg-gradient-to-b from-[#1E2433]/65 via-[#1E2433]/25 to-transparent py-5"
+          : "bg-gradient-to-b from-[#132048]/75 via-[#132048]/30 to-transparent py-5"
       }`}
     >
       <div className="max-w-[1320px] mx-auto px-6 md:px-10 flex items-center justify-between gap-6">
@@ -75,51 +54,32 @@ export function Navbar({
           <KmLogo variant={scrolled ? "dark" : "light"} />
         </a>
 
-        {/* Desktop Nav */}
+        {/* Desktop Primary Links */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-7 xl:gap-8"
+          className="hidden lg:flex items-center gap-7 xl:gap-9"
         >
-          {navLinks.map((item) => {
-            if (item.type === "modal-partner") {
-              return (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  onClick={(e) => handleNavClick(e, item)}
-                  className={`px-4 py-2 rounded-lg text-[13.5px] font-semibold tracking-[-0.01em] transition-all duration-200 hover:-translate-y-0.5 ${
-                    scrolled
-                      ? "bg-[#243f8a] hover:bg-[#b65d32] text-white shadow-[0_10px_24px_-10px_rgba(36,63,138,0.45)]"
-                      : "bg-[#b65d32] hover:bg-[#9e4e28] text-white border border-white/15 shadow-[0_10px_24px_-10px_rgba(182,93,50,0.6)]"
-                  }`}
-                >
-                  {item.label}
-                </a>
-              );
-            }
-
-            return (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={(e) => handleNavClick(e, item)}
-                className={`text-[14px] font-medium tracking-[-0.01em] transition-colors relative py-1 after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-0 after:transition-all after:duration-200 hover:after:w-full ${
-                  scrolled
-                    ? "text-[#1E2433] hover:text-[#243f8a] after:bg-[#b65d32]"
-                    : "text-white/90 hover:text-white after:bg-[#b65d32]"
-                }`}
-              >
-                {item.label}
-              </a>
-            );
-          })}
+          {navLinks.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={handleLinkClick}
+              className={`text-[14px] font-medium tracking-[-0.01em] transition-colors relative py-1 after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-0 after:transition-all after:duration-200 hover:after:w-full ${
+                scrolled
+                  ? "text-[#1E2433] hover:text-[#243f8a] after:bg-[#b65d32]"
+                  : "text-white/90 hover:text-white after:bg-[#b65d32]"
+              }`}
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
 
-        {/* Language Toggle & Mobile Menu Button */}
-        <div className="flex items-center gap-4">
+        {/* Right End: Language Switcher + Premium Contact Us Button */}
+        <div className="flex items-center gap-3.5 sm:gap-4">
           <div
-            className={`flex items-center gap-2 text-[13px] font-medium ${
-              scrolled ? "text-[#1E2433]/45" : "text-[#8DA5D6]/80"
+            className={`flex items-center gap-1.5 text-[12.5px] font-medium ${
+              scrolled ? "text-[#1E2433]/45" : "text-[#8DA5D6]/85"
             }`}
           >
             <button
@@ -155,6 +115,20 @@ export function Navbar({
             </button>
           </div>
 
+          <a
+            href="#contact"
+            className={`hidden sm:inline-flex group items-center gap-2.5 pl-5 pr-2 py-2 rounded-full text-[13.5px] font-semibold tracking-wide transition-all duration-300 hover:-translate-y-0.5 ${
+              scrolled
+                ? "bg-gradient-to-r from-[#243f8a] to-[#1a2f6b] hover:from-[#b65d32] hover:to-[#9f4f28] text-white shadow-[0_12px_28px_-10px_rgba(36,63,138,0.55)] border border-[#243f8a]/20"
+                : "bg-gradient-to-r from-[#b65d32] to-[#c96a3b] hover:from-[#c96a3b] hover:to-[#b65d32] text-white shadow-[0_14px_30px_-10px_rgba(182,93,50,0.75)] border border-white/25 backdrop-blur-md"
+            }`}
+          >
+            <span>{content.contact}</span>
+            <span className="w-6 h-6 rounded-full bg-white/20 group-hover:bg-white/30 flex items-center justify-center transition-colors">
+              <ArrowUpRightIcon className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
+          </a>
+
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -176,21 +150,25 @@ export function Navbar({
 
       {/* Mobile Dropdown Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-white border-t border-[#CCCCCC]/70 shadow-xl px-6 py-5 space-y-2">
+        <div className="lg:hidden bg-white border-t border-[#CCCCCC]/70 shadow-xl px-6 py-5 space-y-1">
           {navLinks.map((item) => (
             <a
-              key={item.label}
+              key={item.href}
               href={item.href}
-              onClick={(e) => handleNavClick(e, item)}
-              className={
-                item.type === "modal-partner"
-                  ? "mt-3 block text-center py-3 rounded-lg text-[14px] font-semibold bg-[#243f8a] hover:bg-[#b65d32] text-white transition-colors"
-                  : "block py-2.5 text-[15px] font-medium text-[#1E2433] hover:text-[#243f8a] border-b border-[#CCCCCC]/45 last:border-0"
-              }
+              onClick={handleLinkClick}
+              className="block py-2.5 text-[15px] font-medium text-[#1E2433] hover:text-[#243f8a] border-b border-[#CCCCCC]/45 last:border-0"
             >
               {item.label}
             </a>
           ))}
+          <a
+            href="#contact"
+            onClick={handleLinkClick}
+            className="mt-4 flex items-center justify-center gap-2 py-3 rounded-full text-[14px] font-semibold bg-gradient-to-r from-[#243f8a] to-[#1a2f6b] hover:from-[#b65d32] hover:to-[#9f4f28] text-white shadow-md transition-all"
+          >
+            <span>{content.contact}</span>
+            <ArrowUpRightIcon className="w-4 h-4" />
+          </a>
         </div>
       )}
     </header>

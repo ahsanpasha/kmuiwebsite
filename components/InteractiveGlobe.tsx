@@ -169,17 +169,13 @@ function createEarthTextures(): {
     }
   };
 
-  // 2. Crisp Luminous Landmass Base (Bright Royal-Steel Blue for clear readability)
-  ctx.save();
+  // 2. Clean Uniform Landmass Base (No heavy shadow bleed)
   ctx.beginPath();
   landGeo.features.forEach((f) => traceGeometry(ctx, f.geometry));
-  ctx.shadowColor = "rgba(180, 206, 255, 0.35)";
-  ctx.shadowBlur = 8;
-  ctx.fillStyle = "#3c62c4";
+  ctx.fillStyle = "#355bbe";
   ctx.fill();
-  ctx.restore();
 
-  // 3. Countries Fill + Highlighted Core Markets (PK, UK, US)
+  // 3. Countries Fill (Uniform Refined Relief + Subtle Market Tint)
   countriesGeo.features.forEach((feat) => {
     const id = String(feat.id ?? "");
     const isAntarctica = id === "010";
@@ -189,28 +185,23 @@ function createEarthTextures(): {
     traceGeometry(ctx, feat.geometry);
 
     if (isAntarctica) {
-      ctx.fillStyle = "#2b4999";
+      ctx.fillStyle = "#264392";
     } else if (isHighlighted) {
-      ctx.fillStyle = "#4d74d6";
+      ctx.fillStyle = "#3f67cc";
     } else {
-      ctx.fillStyle = "#3a60c2";
+      ctx.fillStyle = "#355bbe";
     }
     ctx.fill();
 
     if (isHighlighted) {
-      ctx.save();
-      ctx.fillStyle = "rgba(182, 93, 50, 0.42)";
+      ctx.fillStyle = "rgba(182, 93, 50, 0.22)";
       ctx.fill();
-      ctx.strokeStyle = "#f2a783";
-      ctx.lineWidth = 1.6;
-      ctx.stroke();
-      ctx.restore();
     }
 
     // Bump & Specular masks
     bCtx.beginPath();
     traceGeometry(bCtx, feat.geometry);
-    bCtx.fillStyle = isHighlighted ? "#efefef" : "#c4c4c4";
+    bCtx.fillStyle = isHighlighted ? "#e2e2e2" : "#c0c0c0";
     bCtx.fill();
 
     sCtx.beginPath();
@@ -219,18 +210,18 @@ function createEarthTextures(): {
     sCtx.fill();
   });
 
-  // 4. Clean Country Borders
+  // 4. Uniform Razor-Thin Country Borders
   ctx.beginPath();
   traceGeometry(ctx, bordersGeo, false);
-  ctx.strokeStyle = "rgba(216, 230, 255, 0.36)";
-  ctx.lineWidth = 0.85;
+  ctx.strokeStyle = "rgba(210, 226, 255, 0.28)";
+  ctx.lineWidth = 0.55;
   ctx.stroke();
 
-  // 5. Crisp Bright Coastlines
+  // 5. Uniform Fine Coastlines
   ctx.beginPath();
   landGeo.features.forEach((f) => traceGeometry(ctx, f.geometry));
-  ctx.strokeStyle = "#d5e5ff";
-  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = "rgba(214, 230, 255, 0.58)";
+  ctx.lineWidth = 0.7;
   ctx.stroke();
 
   const mapTexture = new THREE.CanvasTexture(mapCanvas);
@@ -322,9 +313,9 @@ export function InteractiveGlobe() {
     const arcMaterial = new THREE.MeshBasicMaterial({
       color: 0xe3936b,
       transparent: true,
-      opacity: 0.78,
+      opacity: 0.72,
     });
-    const pulseGeo = new THREE.SphereGeometry(0.015, 12, 12);
+    const pulseGeo = new THREE.SphereGeometry(0.012, 12, 12);
     const pulseMat = new THREE.MeshBasicMaterial({ color: 0xffe4d1 });
 
     ARCS.forEach(([iA, iB], idx) => {
@@ -343,7 +334,7 @@ export function InteractiveGlobe() {
         .multiplyScalar(RADIUS * (1.03 + dist * 0.13));
 
       const curve = new THREE.CatmullRomCurve3([start, mid1, mid2, end]);
-      const tubeGeo = new THREE.TubeGeometry(curve, 44, 0.0038, 6, false);
+      const tubeGeo = new THREE.TubeGeometry(curve, 44, 0.0026, 6, false);
       globeGroup.add(new THREE.Mesh(tubeGeo, arcMaterial));
 
       const pulseMesh = new THREE.Mesh(pulseGeo, pulseMat);
@@ -358,10 +349,10 @@ export function InteractiveGlobe() {
       ring: THREE.Mesh;
     }[] = [];
 
-    const pinGeo = new THREE.SphereGeometry(0.016, 14, 14);
+    const pinGeo = new THREE.SphereGeometry(0.0125, 14, 14);
     const pinPrimaryMat = new THREE.MeshBasicMaterial({ color: 0xffb38a });
     const pinSecondaryMat = new THREE.MeshBasicMaterial({ color: 0xdce8ff });
-    const ringGeo = new THREE.RingGeometry(0.022, 0.032, 24);
+    const ringGeo = new THREE.RingGeometry(0.018, 0.026, 24);
 
     HUBS.forEach((hub) => {
       const pos = latLonToVector3(hub.lat, hub.lon, RADIUS * 1.007);

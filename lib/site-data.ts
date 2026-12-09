@@ -65,6 +65,8 @@ export interface SiteContent {
   nav: {
     about: string;
     portfolio: string;
+    ventures: string;
+    investors: string;
     news: string;
     career: string;
     contact: string;
@@ -171,9 +173,11 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
     nav: {
       about: "About",
       portfolio: "Portfolio",
-      news: "News",
+      ventures: "Ventures",
+      investors: "Investors",
+      news: "News & Events",
       career: "Career",
-      contact: "Contact",
+      contact: "Contact Us",
       becomePartner: "Become a partner",
     },
     hero: {
@@ -574,9 +578,11 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
     nav: {
       about: "О группе",
       portfolio: "Портфель",
-      news: "Новости",
+      ventures: "Проекты",
+      investors: "Инвесторам",
+      news: "Новости и события",
       career: "Карьера",
-      contact: "Контакты",
+      contact: "Связаться с нами",
       becomePartner: "Стать партнером",
     },
     hero: {

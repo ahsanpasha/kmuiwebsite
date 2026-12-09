@@ -102,7 +102,10 @@ export function TimelineAndStatsSection({
   );
 
   return (
-    <section className="relative bg-[#1E2433] text-white overflow-hidden">
+    <section
+      id="ventures"
+      className="relative bg-[#1E2433] text-white overflow-hidden scroll-mt-16"
+    >
       {/* Subtle Top Ambient Radial Glow in Royal Blue & Gold Rust */}
       <div
         className="pointer-events-none absolute -top-40 right-0 w-[680px] h-[680px] rounded-full opacity-35 blur-3xl"
@@ -242,10 +245,11 @@ export function TimelineAndStatsSection({
         </div>
       </div>
 
-      {/* Part 2: Statistics — UzOman In Numbers */}
+      {/* Part 2: Statistics — KMUI In Numbers */}
       <div
+        id="investors"
         ref={statsRef}
-        className="relative z-10 max-w-[1320px] mx-auto px-6 md:px-10 pt-14 md:pt-20 pb-20 md:pb-28"
+        className="relative z-10 max-w-[1320px] mx-auto px-6 md:px-10 pt-14 md:pt-20 pb-20 md:pb-28 scroll-mt-16"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <RevealOnScroll className="lg:col-span-5">

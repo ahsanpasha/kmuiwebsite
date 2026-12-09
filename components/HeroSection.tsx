@@ -48,14 +48,14 @@ export function HeroSection({ content }: HeroSectionProps) {
     let particles: Particle[] = [];
 
     const createParticles = (w: number, h: number) => {
-      const count = Math.min(54, Math.max(22, Math.floor((w * h) / 27000)));
+      const count = Math.min(62, Math.max(26, Math.floor((w * h) / 23000)));
       particles = Array.from({ length: count }, (_, i) => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35,
-        radius: i % 5 === 0 ? 2.1 : 1.3,
-        accent: i % 6 === 0,
+        vx: (Math.random() - 0.5) * 0.38,
+        vy: (Math.random() - 0.5) * 0.38,
+        radius: i % 5 === 0 ? 2.5 : 1.65,
+        accent: i % 5 === 0,
       }));
     };
 
@@ -105,8 +105,8 @@ export function HeroSection({ content }: HeroSectionProps) {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fillStyle = p.accent
-          ? "rgba(182, 93, 50, 0.72)"
-          : "rgba(141, 165, 214, 0.55)";
+          ? "rgba(227, 147, 107, 0.88)"
+          : "rgba(182, 206, 250, 0.78)";
         ctx.fill();
 
         for (let j = i + 1; j < particles.length; j++) {
@@ -114,16 +114,16 @@ export function HeroSection({ content }: HeroSectionProps) {
           const dx = p.x - q.x;
           const dy = p.y - q.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 138) {
-            const alpha = (1 - dist / 138) * 0.22;
+          if (dist < 152) {
+            const alpha = (1 - dist / 152) * 0.36;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
             ctx.strokeStyle =
               p.accent || q.accent
-                ? `rgba(182, 93, 50, ${alpha * 0.9})`
-                : `rgba(141, 165, 214, ${alpha})`;
-            ctx.lineWidth = 0.85;
+                ? `rgba(227, 147, 107, ${alpha * 0.95})`
+                : `rgba(176, 202, 248, ${alpha})`;
+            ctx.lineWidth = 1.05;
             ctx.stroke();
           }
         }
@@ -132,15 +132,15 @@ export function HeroSection({ content }: HeroSectionProps) {
           const dx = p.x - pointer.x;
           const dy = p.y - pointer.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 185) {
-            const alpha = (1 - dist / 185) * 0.45;
+          if (dist < 210) {
+            const alpha = (1 - dist / 210) * 0.68;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(pointer.x, pointer.y);
             ctx.strokeStyle = p.accent
-              ? `rgba(182, 93, 50, ${alpha})`
-              : `rgba(141, 165, 214, ${alpha})`;
-            ctx.lineWidth = 1;
+              ? `rgba(227, 147, 107, ${alpha})`
+              : `rgba(195, 218, 255, ${alpha})`;
+            ctx.lineWidth = 1.25;
             ctx.stroke();
           }
         }
@@ -198,16 +198,16 @@ export function HeroSection({ content }: HeroSectionProps) {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center opacity-55 animate-hero-zoom"
+            className="object-cover object-center opacity-[0.38] animate-hero-zoom"
           />
         </div>
 
-        {/* Balanced Royal Blue (#243f8a) Overlay Keeping Building Clearly Visible */}
+        {/* Balanced Royal Blue (#243f8a) Overlay */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(114deg, rgba(20, 36, 84, 0.78) 0%, rgba(36, 63, 138, 0.56) 52%, rgba(22, 39, 88, 0.68) 100%)",
+              "linear-gradient(114deg, rgba(19, 34, 80, 0.84) 0%, rgba(36, 63, 138, 0.68) 52%, rgba(22, 39, 88, 0.78) 100%)",
           }}
         />
 
@@ -215,19 +215,19 @@ export function HeroSection({ content }: HeroSectionProps) {
         <div
           className="absolute inset-0 transition-opacity duration-300"
           style={{
-            background: `radial-gradient(620px circle at ${spotlight.x}% ${spotlight.y}%, rgba(141, 165, 214, 0.18), rgba(182, 93, 50, 0.08) 38%, transparent 72%)`,
+            background: `radial-gradient(640px circle at ${spotlight.x}% ${spotlight.y}%, rgba(165, 194, 248, 0.24), rgba(182, 93, 50, 0.10) 38%, transparent 72%)`,
           }}
         />
 
         {/* Architectural Grid Revealed Near Cursor */}
         <div
-          className="absolute inset-0 opacity-35"
+          className="absolute inset-0 opacity-50"
           style={{
             backgroundImage:
-              "linear-gradient(to right, rgba(141, 165, 214, 0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(141, 165, 214, 0.14) 1px, transparent 1px)",
-            backgroundSize: "56px 56px",
-            maskImage: `radial-gradient(460px circle at ${spotlight.x}% ${spotlight.y}%, black 15%, transparent 78%)`,
-            WebkitMaskImage: `radial-gradient(460px circle at ${spotlight.x}% ${spotlight.y}%, black 15%, transparent 78%)`,
+              "linear-gradient(to right, rgba(173, 200, 248, 0.20) 1px, transparent 1px), linear-gradient(to bottom, rgba(173, 200, 248, 0.20) 1px, transparent 1px)",
+            backgroundSize: "52px 52px",
+            maskImage: `radial-gradient(480px circle at ${spotlight.x}% ${spotlight.y}%, black 18%, transparent 78%)`,
+            WebkitMaskImage: `radial-gradient(480px circle at ${spotlight.x}% ${spotlight.y}%, black 18%, transparent 78%)`,
           }}
         />
 
@@ -243,14 +243,14 @@ export function HeroSection({ content }: HeroSectionProps) {
         className="absolute inset-0 pointer-events-none z-[1]"
       />
 
-      {/* Half-Emerging Interactive 3D Royal Blue Globe on Right Edge */}
-      <div className="absolute right-[-135px] sm:right-[-165px] md:right-[-185px] lg:right-[-215px] xl:right-[-235px] bottom-[-145px] md:bottom-auto md:top-1/2 md:-translate-y-[48%] w-[400px] h-[400px] sm:w-[480px] sm:h-[480px] md:w-[540px] md:h-[540px] lg:w-[640px] lg:h-[640px] xl:w-[700px] xl:h-[700px] z-[8]">
+      {/* Interactive 3D Royal Blue Globe Emerging Cleanly from Right Edge */}
+      <div className="absolute right-[-105px] sm:right-[-125px] md:right-[-145px] lg:right-[-165px] xl:right-[-175px] bottom-[-130px] md:bottom-auto md:top-1/2 md:-translate-y-[48%] w-[390px] h-[390px] sm:w-[460px] sm:h-[460px] md:w-[520px] md:h-[520px] lg:w-[600px] lg:h-[600px] xl:w-[680px] xl:h-[680px] z-[8]">
         <InteractiveGlobe />
       </div>
 
       {/* Clean White Hero Typography */}
       <div className="relative z-20 pointer-events-none max-w-[1320px] w-full mx-auto px-6 md:px-10 pt-20 pb-10">
-        <div className="pointer-events-auto max-w-[660px]">
+        <div className="pointer-events-auto max-w-[560px] xl:max-w-[620px]">
           <h1 className="font-semibold tracking-[-0.035em] leading-[1.04] text-[2.6rem] sm:text-[3.5rem] md:text-[4.25rem] xl:text-[4.85rem] text-white drop-shadow-[0_4px_24px_rgba(12,22,54,0.45)] animate-fade-up">
             <span className="block">{content.titleLine1}</span>
             <span className="block mt-1.5">{content.titleLine2}</span>
