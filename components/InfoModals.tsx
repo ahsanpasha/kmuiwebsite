@@ -49,7 +49,7 @@ export function InfoModals({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#1E2433]/75 backdrop-blur-sm animate-fade-up"
+/*  */ className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#1E2433]/75 backdrop-blur-sm animate-fade-up"
       onClick={onClose}
     >
       <div

@@ -36,10 +36,7 @@ export function HomeClient() {
       />
 
       <main className="flex-1">
-        <HeroSection
-          content={content.hero}
-          onBecomePartner={() => setModal({ type: "partner" })}
-        />
+        <HeroSection content={content.hero} />
 
         <AboutSection
           content={content.about}

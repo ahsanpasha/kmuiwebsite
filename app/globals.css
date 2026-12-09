@@ -83,6 +83,47 @@ body {
   animation: subtlePulseGlow 9s ease-in-out infinite;
 }
 
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes shimmerGradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 42s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spinSlow 32s linear infinite reverse;
+}
+
+.animate-dash-flow {
+  animation: dashFlow 2.6s linear infinite;
+}
+
+.animate-text-shimmer {
+  background-size: 200% 200%;
+  animation: shimmerGradient 7s ease-in-out infinite;
+}
+
 /* Custom sleek scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

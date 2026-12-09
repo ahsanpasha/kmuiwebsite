@@ -44,6 +44,23 @@ export interface NewsArticle {
   body: string[];
 }
 
+export interface HeroHub {
+  id: string;
+  code: string;
+  name: string;
+  city: string;
+  focus: string;
+  metric: string;
+  description: string;
+  x: number;
+  y: number;
+}
+
+export interface HeroQuickStat {
+  value: string;
+  label: string;
+}
+
 export interface SiteContent {
   nav: {
     about: string;
@@ -59,6 +76,15 @@ export interface SiteContent {
     titleLine2: string;
     subtitle: string;
     cta: string;
+    secondaryCta: string;
+    scrollLabel: string;
+    networkLabel: string;
+    activeCorridorLabel: string;
+    partnerSectorCta: string;
+    pillarsLabel: string;
+    pillars: string[];
+    quickStats: HeroQuickStat[];
+    hubs: HeroHub[];
   };
   about: {
     badge: string;
@@ -151,12 +177,67 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       becomePartner: "Become a partner",
     },
     hero: {
-      eyebrow: "Pakistan • United Kingdom • United States",
-      titleLine1: "KM Ustawana",
-      titleLine2: "International",
+      eyebrow: "Global Conglomerate • PK • UK • US",
+      titleLine1: "From Vision to",
+      titleLine2: "Global Ventures.",
       subtitle:
-        "A diversified global business group building, managing, and growing sustainable enterprises across e-commerce, hospitality, workspaces, digital ventures, and strategic investments.",
+        "KM Ustawana International is a diversified conglomerate driving sustainable growth across modern markets through strategic partnerships and global investments.",
       cta: "Become a partner",
+      secondaryCta: "Explore ventures",
+      scrollLabel: "Scroll to explore",
+      networkLabel: "Global Footprint",
+      activeCorridorLabel: "Active Market Hub",
+      partnerSectorCta: "Partner with this hub",
+      pillarsLabel: "Core Growth Pillars",
+      pillars: [
+        "Global E-Commerce",
+        "Strategic Investments",
+        "Brand Partnerships",
+        "Hospitality & Workspaces",
+      ],
+      quickStats: [
+        { value: "10+", label: "Diversified Projects" },
+        { value: "6", label: "Global Offices" },
+        { value: "100+", label: "Team Specialists" },
+      ],
+      hubs: [
+        {
+          id: "pk",
+          code: "PK",
+          name: "Pakistan",
+          city: "Islamabad & Lahore",
+          focus: "Operations, Talent & Digital Ventures",
+          metric: "Core Operations Hub",
+          description:
+            "Driving operational execution, cross-border e-commerce engineering, and high-growth venture incubation across South Asia.",
+          x: 242,
+          y: 122,
+        },
+        {
+          id: "uk",
+          code: "UK",
+          name: "United Kingdom",
+          city: "London",
+          focus: "European Trade & Brand Partnerships",
+          metric: "Strategic Advisory Hub",
+          description:
+            "Connecting international consumer brands, institutional partnerships, and structured advisory across UK & European markets.",
+          x: 158,
+          y: 84,
+        },
+        {
+          id: "us",
+          code: "US",
+          name: "United States",
+          city: "New York & Delaware",
+          focus: "Capital Deployment & E-Commerce Scale",
+          metric: "North America Gateway",
+          description:
+            "Scaling digital commerce portfolios, franchise concepts, and strategic capital allocations across North American markets.",
+          x: 84,
+          y: 102,
+        },
+      ],
     },
     about: {
       badge: "About KMUI",
@@ -499,12 +580,67 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       becomePartner: "Стать партнером",
     },
     hero: {
-      eyebrow: "Пакистан • Великобритания • США",
-      titleLine1: "KM Ustawana",
-      titleLine2: "International",
+      eyebrow: "Международный конгломерат • PK • UK • US",
+      titleLine1: "От видения к",
+      titleLine2: "глобальным проектам.",
       subtitle:
-        "Диверсифицированная международная бизнес-группа, создающая, развивающая и масштабирующая устойчивые компании в сфере глобальной электронной коммерции, гостеприимства, цифровых проектов и стратегических инвестиций.",
+        "KM Ustawana International — диверсифицированный конгломерат, обеспечивающий устойчивый рост на современных рынках через стратегические партнерства и глобальные инвестиции.",
       cta: "Стать партнером",
+      secondaryCta: "Изучить проекты",
+      scrollLabel: "Листайте вниз",
+      networkLabel: "Глобальное присутствие",
+      activeCorridorLabel: "Активный деловой центр",
+      partnerSectorCta: "Партнерство в регионе",
+      pillarsLabel: "Ключевые направления",
+      pillars: [
+        "Глобальный E-Commerce",
+        "Стратегические инвестиции",
+        "Бренд-партнерства",
+        "Гостеприимство и коворкинги",
+      ],
+      quickStats: [
+        { value: "10+", label: "Диверсифицированных проектов" },
+        { value: "6", label: "Офисов в мире" },
+        { value: "100+", label: "Специалистов в команде" },
+      ],
+      hubs: [
+        {
+          id: "pk",
+          code: "PK",
+          name: "Пакистан",
+          city: "Исламабад и Лахор",
+          focus: "Операции, таланты и цифровые проекты",
+          metric: "Операционный центр",
+          description:
+            "Обеспечение операционного исполнения, трансграничной электронной коммерции и запуска перспективных проектов в Южной Азии.",
+          x: 242,
+          y: 122,
+        },
+        {
+          id: "uk",
+          code: "UK",
+          name: "Великобритания",
+          city: "Лондон",
+          focus: "Европейская торговля и партнерства",
+          metric: "Центр стратегического консалтинга",
+          description:
+            "Развитие международных брендов, институциональных альянсов и корпоративного структурирования на рынках Великобритании и Европы.",
+          x: 158,
+          y: 84,
+        },
+        {
+          id: "us",
+          code: "US",
+          name: "США",
+          city: "Нью-Йорк и Делавэр",
+          focus: "Инвестиции и масштабирование E-Commerce",
+          metric: "Рынок Северной Америки",
+          description:
+            "Масштабирование цифровой коммерции, франчайзинговых концепций и стратегических инвестиций на рынке Северной Америки.",
+          x: 84,
+          y: 102,
+        },
+      ],
     },
     about: {
       badge: "О компании KMUI",
