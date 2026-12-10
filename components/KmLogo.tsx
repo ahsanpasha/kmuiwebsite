@@ -7,7 +7,7 @@ interface KmLogoProps {
 
 export function KmLogo({ variant = "dark", className = "" }: KmLogoProps) {
   const primaryFill = variant === "light" ? "#FFFFFF" : "#243f8a";
-  const accentFill = variant === "light" ? "#cf7448" : "#b65d32";
+  const accentFill = variant === "light" ? "#b65d32" : "#b65d32";
 
   return (
     <div className={`inline-flex items-center select-none ${className}`}>

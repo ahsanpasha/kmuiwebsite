@@ -85,6 +85,7 @@ export interface SiteContent {
     partnerSectorCta: string;
     pillarsLabel: string;
     pillars: string[];
+    statements: { prefix: string; bold: string }[];
     quickStats: HeroQuickStat[];
     hubs: HeroHub[];
   };
@@ -182,10 +183,16 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
     },
     hero: {
       eyebrow: "Global Conglomerate • PK • UK • US",
-      titleLine1: "From Vision to",
-      titleLine2: "Global Ventures.",
+      titleLine1: "FROM VISION TO",
+      titleLine2: "GLOBAL VENTURES",
       subtitle:
-        "KM Ustawana International is a diversified conglomerate driving sustainable growth across modern markets through strategic partnerships and global investments.",
+        "One vision of advancing Pakistan’s economic potential through global investment, entrepreneurship and export growth.",
+      statements: [
+        { prefix: "One", bold: "Conglomerate" },
+        { prefix: "Different", bold: "Industries" },
+        { prefix: "Diverse", bold: "Ventures" },
+        { prefix: "International", bold: "Partnerships" },
+      ],
       cta: "Become a partner",
       secondaryCta: "Explore ventures",
       scrollLabel: "Scroll to explore",
@@ -587,10 +594,16 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
     },
     hero: {
       eyebrow: "Международный конгломерат • PK • UK • US",
-      titleLine1: "От видения к",
-      titleLine2: "глобальным проектам.",
+      titleLine1: "ОТ ВИДЕНИЯ К",
+      titleLine2: "ГЛОБАЛЬНЫМ ПРОЕКТАМ",
       subtitle:
-        "KM Ustawana International — диверсифицированный конгломерат, обеспечивающий устойчивый рост на современных рынках через стратегические партнерства и глобальные инвестиции.",
+        "Единое видение раскрытия экономического потенциала Пакистана через глобальные инвестиции, предпринимательство и рост экспорта.",
+      statements: [
+        { prefix: "Один", bold: "Конгломерат" },
+        { prefix: "Разные", bold: "Отрасли" },
+        { prefix: "Многопрофильные", bold: "Проекты" },
+        { prefix: "Международные", bold: "Партнерства" },
+      ],
       cta: "Стать партнером",
       secondaryCta: "Изучить проекты",
       scrollLabel: "Листайте вниз",

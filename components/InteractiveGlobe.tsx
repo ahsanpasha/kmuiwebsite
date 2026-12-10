@@ -258,8 +258,8 @@ export function InteractiveGlobe() {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 100);
-    // Closer camera so the globe fills cleanly inside its container without outer halo padding
-    camera.position.set(0, 0.08, 3.38);
+    // Centered at y=0 with breathing room so the full sphere never clips inside the canvas
+    camera.position.set(0, 0, 3.55);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,

@@ -243,22 +243,34 @@ export function HeroSection({ content }: HeroSectionProps) {
         className="absolute inset-0 pointer-events-none z-[1]"
       />
 
-      {/* Interactive 3D Royal Blue Globe Emerging Cleanly from Right Edge */}
-      <div className="absolute right-[-105px] sm:right-[-125px] md:right-[-145px] lg:right-[-165px] xl:right-[-175px] bottom-[-130px] md:bottom-auto md:top-1/2 md:-translate-y-[48%] w-[390px] h-[390px] sm:w-[460px] sm:h-[460px] md:w-[520px] md:h-[520px] lg:w-[600px] lg:h-[600px] xl:w-[680px] xl:h-[680px] z-[8]">
+      {/* Interactive 3D Royal Blue Globe Bottom-Aligned on Right Edge */}
+      <div className="absolute right-[-105px] sm:right-[-125px] md:right-[-145px] lg:right-[-165px] xl:right-[-175px] bottom-0 translate-y-[5%] w-[410px] h-[410px] sm:w-[480px] sm:h-[480px] md:w-[540px] md:h-[540px] lg:w-[625px] lg:h-[625px] xl:w-[705px] xl:h-[705px] z-[8]">
         <InteractiveGlobe />
       </div>
 
-      {/* Clean White Hero Typography */}
+      {/* Clean White Hero Typography Matching Reference */}
       <div className="relative z-20 pointer-events-none max-w-[1320px] w-full mx-auto px-6 md:px-10 pt-20 pb-10">
-        <div className="pointer-events-auto max-w-[560px] xl:max-w-[620px]">
-          <h1 className="font-semibold tracking-[-0.035em] leading-[1.04] text-[2.6rem] sm:text-[3.5rem] md:text-[4.25rem] xl:text-[4.85rem] text-white drop-shadow-[0_4px_24px_rgba(12,22,54,0.45)] animate-fade-up">
-            <span className="block">{content.titleLine1}</span>
-            <span className="block mt-1.5">{content.titleLine2}</span>
+        <div className="pointer-events-auto max-w-[640px]">
+          <h1 className="uppercase tracking-[0.015em] leading-[1.06] text-[2.15rem] sm:text-[3rem] md:text-[3.55rem] xl:text-[4.1rem] text-white drop-shadow-[0_4px_24px_rgba(12,22,54,0.45)] animate-fade-up">
+            <span className="block font-normal">{content.titleLine1}</span>
+            <span className="block font-bold mt-1">{content.titleLine2}</span>
           </h1>
 
+          <ul
+            className="mt-5 sm:mt-6 space-y-0.5 text-[1.1rem] sm:text-[1.25rem] md:text-[1.4rem] leading-[1.42] text-white drop-shadow-[0_2px_14px_rgba(12,22,54,0.4)] animate-fade-up"
+            style={{ animationDelay: "90ms" }}
+          >
+            {content.statements.map((item) => (
+              <li key={item.bold}>
+                <span className="font-normal text-white/95">{item.prefix}</span>{" "}
+                <span className="font-bold text-white">{item.bold}</span>
+              </li>
+            ))}
+          </ul>
+
           <p
-            className="mt-6 max-w-[590px] text-white/95 text-[15.5px] sm:text-[17px] xl:text-[18.5px] leading-[1.7] font-normal drop-shadow-[0_2px_14px_rgba(12,22,54,0.45)] animate-fade-up"
-            style={{ animationDelay: "110ms" }}
+            className="mt-6 sm:mt-7 max-w-[590px] text-white/90 text-[15px] sm:text-[16.5px] xl:text-[17.5px] leading-[1.6] font-normal drop-shadow-[0_2px_14px_rgba(12,22,54,0.45)] animate-fade-up"
+            style={{ animationDelay: "160ms" }}
           >
             {content.subtitle}
           </p>
