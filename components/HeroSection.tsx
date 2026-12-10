@@ -251,9 +251,11 @@ export function HeroSection({ content }: HeroSectionProps) {
       {/* Clean White Hero Typography Matching Reference */}
       <div className="relative z-20 pointer-events-none max-w-[1320px] w-full mx-auto px-6 md:px-10 pt-20 pb-10">
         <div className="pointer-events-auto max-w-[640px]">
-          <h1 className="uppercase tracking-[0.015em] leading-[1.06] text-[2.15rem] sm:text-[3rem] md:text-[3.55rem] xl:text-[4.1rem] text-white drop-shadow-[0_4px_24px_rgba(12,22,54,0.45)] animate-fade-up">
+          <h1 className="uppercase tracking-[0.015em] leading-[1.06] text-[1.8rem] sm:text-[2.65rem] md:text-[3.3rem] lg:text-[3.65rem] xl:text-[4.1rem] text-white drop-shadow-[0_4px_24px_rgba(12,22,54,0.45)] animate-fade-up">
             <span className="block font-normal">{content.titleLine1}</span>
-            <span className="block font-bold mt-1">{content.titleLine2}</span>
+            <span className="block font-bold mt-1 whitespace-nowrap">
+              {content.titleLine2}
+            </span>
           </h1>
 
           <ul

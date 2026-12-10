@@ -12,6 +12,7 @@ import { NewsSection } from "./NewsSection";
 import { ContactSection } from "./ContactSection";
 import { Footer } from "./Footer";
 import { InfoModals, ModalState } from "./InfoModals";
+import { SmoothScroll } from "./SmoothScroll";
 
 export function HomeClient() {
   const [lang, setLang] = useState<Language>("en");
@@ -28,6 +29,7 @@ export function HomeClient() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#1E2433]">
+      <SmoothScroll />
       <Navbar
         content={content.nav}
         lang={lang}

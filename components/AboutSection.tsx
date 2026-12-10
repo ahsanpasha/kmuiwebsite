@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { SiteContent } from "@/lib/site-data";
 import { ArrowUpRightIcon, MissionTargetIcon, VisionEyeIcon } from "./Icons";
@@ -12,6 +12,25 @@ interface AboutSectionProps {
 }
 
 export function AboutSection({ content, onDiscoverMore }: AboutSectionProps) {
+  const standForRef = useRef<HTMLDivElement>(null);
+  const [linesVisible, setLinesVisible] = useState(false);
+
+  useEffect(() => {
+    const el = standForRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setLinesVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section id="about" className="relative bg-white overflow-hidden">
       <div className="max-w-[1320px] mx-auto px-6 md:px-10 pt-20 md:pt-28 pb-16 md:pb-24">
@@ -69,73 +88,90 @@ export function AboutSection({ content, onDiscoverMore }: AboutSectionProps) {
         </RevealOnScroll>
       </div>
 
-      {/* What We Stand For (Vision & Mission) + Architectural Curved Line Watermark */}
-      <div className="relative max-w-[1320px] mx-auto px-6 md:px-10 pt-8 md:pt-12 pb-20 md:pb-28">
-        {/* Decorative Architectural Line Art on Right */}
+      {/* What We Stand For (Vision & Mission) + Animated 3 U-Turn Lines */}
+      <div
+        ref={standForRef}
+        className="relative w-full pt-8 md:pt-12 pb-20 md:pb-28"
+      >
+        {/* Animated 3 Architectural Lines Entering Directly from Right Edge of Screen */}
         <svg
-          viewBox="0 0 420 260"
+          viewBox="0 0 560 250"
           fill="none"
-          className="hidden lg:block pointer-events-none absolute right-0 top-6 w-[380px] h-[240px] text-[#8DA5D6]"
+          className="hidden md:block pointer-events-none absolute right-0 top-4 w-[38vw] min-w-[360px] max-w-[620px] aspect-[560/250]"
           aria-hidden="true"
         >
           <path
-            d="M420 22H180C125 22 95 52 95 107V260"
-            stroke="currentColor"
-            strokeWidth="1.25"
-            opacity="0.7"
+            d="M 560 26 H 150 C 75 26 40 68 40 125 C 40 182 75 224 150 224 H 560"
+            pathLength={1}
+            stroke="#243f8a"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            opacity="0.72"
+            className={linesVisible ? "animate-u-turn" : "opacity-0"}
+            style={{ animationDelay: "0ms" }}
           />
           <path
-            d="M420 56H205C160 56 135 81 135 126V260"
-            stroke="currentColor"
-            strokeWidth="1.25"
-            opacity="0.5"
+            d="M 560 56 H 168 C 110 56 80 86 80 125 C 80 164 110 194 168 194 H 560"
+            pathLength={1}
+            stroke="#8DA5D6"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            opacity="0.85"
+            className={linesVisible ? "animate-u-turn" : "opacity-0"}
+            style={{ animationDelay: "200ms" }}
           />
           <path
-            d="M420 90H230C195 90 175 110 175 145V260"
+            d="M 560 86 H 186 C 144 86 120 103 120 125 C 120 147 144 164 186 164 H 560"
+            pathLength={1}
             stroke="#b65d32"
-            strokeWidth="1.25"
-            opacity="0.35"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            opacity="0.75"
+            className={linesVisible ? "animate-u-turn" : "opacity-0"}
+            style={{ animationDelay: "400ms" }}
           />
         </svg>
 
-        <RevealOnScroll>
-          <h3 className="text-[2rem] md:text-[2.5rem] font-medium tracking-[-0.025em] text-[#1E2433]">
-            {content.standForHeading}
-          </h3>
-        </RevealOnScroll>
-
-        <div className="mt-10 md:mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
-          <RevealOnScroll delayMs={80} className="lg:col-span-4">
-            <div className="h-full p-6 rounded-2xl border border-[#CCCCCC]/65 bg-[#F8F9FC] hover:border-[#8DA5D6] transition-colors">
-              <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-lg bg-[#243f8a]/10 border border-[#8DA5D6]/40 flex items-center justify-center text-[#243f8a]">
-                  <VisionEyeIcon className="w-5 h-5" />
-                </div>
-                <h4 className="text-[19px] font-semibold text-[#1E2433]">
-                  {content.visionTitle}
-                </h4>
-              </div>
-              <p className="mt-5 text-[14.5px] leading-[1.7] text-[#1E2433]/75">
-                {content.visionText}
-              </p>
-            </div>
+        <div className="relative z-10 max-w-[1320px] mx-auto px-6 md:px-10">
+          <RevealOnScroll>
+            <h3 className="text-[2rem] md:text-[2.5rem] font-medium tracking-[-0.025em] text-[#1E2433]">
+              {content.standForHeading}
+            </h3>
           </RevealOnScroll>
 
-          <RevealOnScroll delayMs={150} className="lg:col-span-4">
-            <div className="h-full p-6 rounded-2xl border border-[#CCCCCC]/65 bg-[#F8F9FC] hover:border-[#b65d32]/60 transition-colors">
-              <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-lg bg-[#b65d32]/10 border border-[#b65d32]/30 flex items-center justify-center text-[#b65d32]">
-                  <MissionTargetIcon className="w-5 h-5" />
+          <div className="mt-10 md:mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
+            <RevealOnScroll delayMs={80} className="lg:col-span-4">
+              <div className="h-full p-6 rounded-2xl border border-[#CCCCCC]/65 bg-[#F8F9FC] hover:border-[#8DA5D6] transition-colors">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-10 h-10 rounded-lg bg-[#243f8a]/10 border border-[#8DA5D6]/40 flex items-center justify-center text-[#243f8a]">
+                    <VisionEyeIcon className="w-5 h-5" />
+                  </div>
+                  <h4 className="text-[19px] font-semibold text-[#1E2433]">
+                    {content.visionTitle}
+                  </h4>
                 </div>
-                <h4 className="text-[19px] font-semibold text-[#1E2433]">
-                  {content.missionTitle}
-                </h4>
+                <p className="mt-5 text-[14.5px] leading-[1.7] text-[#1E2433]/75">
+                  {content.visionText}
+                </p>
               </div>
-              <p className="mt-5 text-[14.5px] leading-[1.7] text-[#1E2433]/75">
-                {content.missionText}
-              </p>
-            </div>
-          </RevealOnScroll>
+            </RevealOnScroll>
+
+            <RevealOnScroll delayMs={150} className="lg:col-span-4">
+              <div className="h-full p-6 rounded-2xl border border-[#CCCCCC]/65 bg-[#F8F9FC] hover:border-[#b65d32]/60 transition-colors">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-10 h-10 rounded-lg bg-[#b65d32]/10 border border-[#b65d32]/30 flex items-center justify-center text-[#b65d32]">
+                    <MissionTargetIcon className="w-5 h-5" />
+                  </div>
+                  <h4 className="text-[19px] font-semibold text-[#1E2433]">
+                    {content.missionTitle}
+                  </h4>
+                </div>
+                <p className="mt-5 text-[14.5px] leading-[1.7] text-[#1E2433]/75">
+                  {content.missionText}
+                </p>
+              </div>
+            </RevealOnScroll>
+          </div>
         </div>
       </div>
     </section>

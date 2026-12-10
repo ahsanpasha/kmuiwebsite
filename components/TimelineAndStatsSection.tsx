@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { SiteContent, StatItem } from "@/lib/site-data";
-import { ArrowLeftIcon, ArrowRightIcon } from "./Icons";
 import { RevealOnScroll } from "./RevealOnScroll";
 
 interface TimelineAndStatsSectionProps {
@@ -29,7 +28,6 @@ function AnimatedCounter({
 
     const step = (now: number) => {
       const progress = Math.min((now - startTime) / duration, 1);
-      // Cubic ease-out
       const eased = 1 - Math.pow(1 - progress, 3);
       const current = Math.round(startVal + (item.value - startVal) * eased);
       setDisplayValue(current);
@@ -59,11 +57,18 @@ export function TimelineAndStatsSection({
   timeline,
   stats,
 }: TimelineAndStatsSectionProps) {
-  // Default to index 2 (2014) to mirror the showcase video's opening timeline state
-  const defaultIndex = Math.min(2, timeline.entries.length - 1);
-  const [activeIndex, setActiveIndex] = useState(defaultIndex);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [statsVisible, setStatsVisible] = useState(false);
   const statsRef = useRef<HTMLDivElement | null>(null);
+
+  // Auto-advance every 2 seconds across Insight -> Strategy -> Activate -> Deliver
+  useEffect(() => {
+    if (timeline.entries.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % timeline.entries.length);
+    }, 2000);
+    return () => window.clearInterval(timer);
+  }, [timeline.entries.length]);
 
   useEffect(() => {
     const el = statsRef.current;
@@ -81,96 +86,75 @@ export function TimelineAndStatsSection({
     return () => observer.disconnect();
   }, []);
 
-  const currentEntry = timeline.entries[activeIndex];
-
-  const handlePrev = () => {
-    setActiveIndex((prev) =>
-      prev > 0 ? prev - 1 : timeline.entries.length - 1
-    );
-  };
-
-  const handleNext = () => {
-    setActiveIndex((prev) =>
-      prev < timeline.entries.length - 1 ? prev + 1 : 0
-    );
-  };
-
-  // Visible upcoming year window on the right track (like 2015, 2016, 2017, 2018 in video)
-  const visibleTrackEntries = timeline.entries.slice(
-    Math.max(0, activeIndex),
-    Math.min(timeline.entries.length, activeIndex + 5)
-  );
+  const currentEntry = timeline.entries[activeIndex] ?? timeline.entries[0];
 
   return (
     <section
       id="ventures"
-      className="relative bg-[#1E2433] text-white overflow-hidden scroll-mt-16"
+      className="relative bg-[#182b60] text-white overflow-hidden scroll-mt-16"
     >
-      {/* Subtle Top Ambient Radial Glow in Royal Blue & Gold Rust */}
+      {/* Matching Hero Royal Blue (#243f8a) Gradient & Ambient Glows */}
       <div
-        className="pointer-events-none absolute -top-40 right-0 w-[680px] h-[680px] rounded-full opacity-35 blur-3xl"
+        className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle, rgba(36, 63, 138, 0.55) 0%, transparent 70%)",
+            "linear-gradient(114deg, rgba(20, 36, 84, 0.92) 0%, rgba(36, 63, 138, 0.84) 52%, rgba(22, 39, 88, 0.92) 100%)",
         }}
       />
       <div
-        className="pointer-events-none absolute bottom-10 -left-32 w-[520px] h-[520px] rounded-full opacity-20 blur-3xl"
+        className="pointer-events-none absolute -top-40 right-0 w-[640px] h-[640px] rounded-full opacity-35 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(141, 165, 214, 0.38) 0%, transparent 70%)",
+        }}
+      />
+      <div
+        className="pointer-events-none absolute bottom-10 -left-32 w-[500px] h-[500px] rounded-full opacity-22 blur-3xl"
         style={{
           background:
             "radial-gradient(circle, rgba(182, 93, 50, 0.45) 0%, transparent 70%)",
         }}
       />
 
-      {/* Part 1: UzOman Timeline */}
+      {/* Part 1: Our Path to Success — The KMUI Engine */}
       <div className="relative z-10 max-w-[1320px] mx-auto px-6 md:px-10 pt-20 md:pt-28 pb-16 md:pb-24">
         <RevealOnScroll>
-          <div className="flex items-center justify-between gap-4">
-            <h2 className="text-[2rem] md:text-[2.5rem] font-medium tracking-[-0.025em] text-white">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2.5 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#8DA5D6]">
+              <span className="w-2 h-2 rounded-full bg-[#b65d32]" />
+              <span>{timeline.badge}</span>
+            </div>
+            <h2 className="mt-4 text-[2.25rem] md:text-[3rem] font-semibold tracking-[-0.03em] text-white">
               {timeline.heading}
             </h2>
-
-            <div className="flex items-center gap-2.5">
-              <button
-                type="button"
-                onClick={handlePrev}
-                aria-label="Previous year"
-                className="w-10 h-10 rounded-lg bg-[#243f8a]/40 hover:bg-[#b65d32] border border-[#8DA5D6]/25 flex items-center justify-center text-white transition-all cursor-pointer"
-              >
-                <ArrowLeftIcon className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={handleNext}
-                aria-label="Next year"
-                className="w-10 h-10 rounded-lg bg-[#243f8a]/70 hover:bg-[#b65d32] border border-[#8DA5D6]/35 flex items-center justify-center text-white transition-all cursor-pointer"
-              >
-                <ArrowRightIcon className="w-4 h-4" />
-              </button>
-            </div>
           </div>
         </RevealOnScroll>
 
-        {/* Timeline Track & Giant Year Display */}
-        <div className="mt-12 md:mt-16">
+        {/* Active Stage Spotlight + 4-Step Auto-Advancing Engine */}
+        <div className="mt-12 md:mt-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-end gap-8 pb-6">
-            {/* Active Giant Year */}
-            <div className="lg:col-span-4">
+            {/* Active Stage Display */}
+            <div className="lg:col-span-5">
               <div
-                key={currentEntry.year}
-                className="text-[4.5rem] sm:text-[5.5rem] md:text-[6.5rem] font-semibold leading-none tracking-[-0.04em] text-white animate-fade-up"
+                key={currentEntry.headline}
+                className="animate-fade-up"
               >
-                {currentEntry.year}
+                <span className="inline-block text-[12px] font-semibold tracking-[0.2em] uppercase text-[#e3936b] mb-2">
+                  Phase {currentEntry.step}
+                </span>
+                <div className="text-[3.25rem] sm:text-[4.25rem] md:text-[5rem] font-semibold leading-none tracking-[-0.035em] text-white">
+                  {currentEntry.headline}
+                </div>
               </div>
             </div>
 
-            {/* Interactive Upcoming Year Ticks */}
-            <div className="lg:col-span-8 flex items-end justify-between gap-4 overflow-x-auto pb-1">
+            {/* Interactive Step Ticks */}
+            <div className="lg:col-span-7 flex items-end justify-between gap-4 overflow-x-auto pb-1">
               {timeline.entries.map((entry, idx) => {
                 const isCurrent = idx === activeIndex;
                 return (
                   <button
-                    key={entry.year}
+                    key={entry.step}
                     type="button"
                     onClick={() => setActiveIndex(idx)}
                     className={`group flex flex-col items-center gap-3 px-2 py-1 transition-all cursor-pointer shrink-0 ${
@@ -179,8 +163,11 @@ export function TimelineAndStatsSection({
                         : "text-[#8DA5D6]/65 hover:text-white"
                     }`}
                   >
-                    <span className="text-[14px] md:text-[15px] tabular-nums">
-                      {entry.year}
+                    <span className="text-[14px] md:text-[15.5px] tracking-tight">
+                      <span className="text-[11.5px] font-semibold text-[#e3936b] mr-1.5">
+                        {entry.step}
+                      </span>
+                      {entry.headline}
                     </span>
                     <span
                       className={`w-[2px] transition-all duration-300 ${
@@ -195,16 +182,16 @@ export function TimelineAndStatsSection({
             </div>
           </div>
 
-          {/* Horizontal Timeline Rule with Active Glowing Node */}
-          <div className="relative h-[1px] w-full bg-[#CCCCCC]/20">
+          {/* Horizontal Engine Progress Track */}
+          <div className="relative h-[1px] w-full bg-white/15">
             <div
-              className="absolute top-1/2 -translate-y-1/2 h-[2px] bg-gradient-to-r from-[#243f8a] via-[#8DA5D6] to-[#b65d32] transition-all duration-500 ease-out"
+              className="absolute top-1/2 -translate-y-1/2 h-[2px] bg-gradient-to-r from-[#8DA5D6] via-white to-[#b65d32] transition-all duration-500 ease-out"
               style={{
                 width: `${((activeIndex + 1) / timeline.entries.length) * 100}%`,
               }}
             />
             <div
-              className="absolute top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-[#b65d32] ring-2 ring-white/80 shadow-[0_0_16px_4px_rgba(182,93,50,0.65)] transition-all duration-500 ease-out"
+              className="absolute top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-[#b65d32] ring-2 ring-white/85 shadow-[0_0_16px_4px_rgba(182,93,50,0.65)] transition-all duration-500 ease-out"
               style={{
                 left: `calc(${
                   ((activeIndex + 0.5) / timeline.entries.length) * 100
@@ -213,34 +200,46 @@ export function TimelineAndStatsSection({
             />
           </div>
 
-          {/* Active Milestone Details */}
-          <div className="mt-8 flex flex-col sm:flex-row sm:items-start justify-between gap-6 min-h-[76px]">
-            <div key={currentEntry.year} className="max-w-lg animate-fade-up">
-              <p className="text-[15px] md:text-[16px] text-white/90 leading-relaxed">
-                {currentEntry.summary}
-              </p>
-              <p className="mt-2.5 text-[14px] text-[#8DA5D6]">
-                {timeline.investmentsLabel}:{" "}
-                <span className="text-white font-semibold">
-                  {currentEntry.investments}
-                </span>
-              </p>
-            </div>
-
-            <div className="hidden md:flex items-center gap-2 text-[12px] text-[#8DA5D6]/70">
-              {visibleTrackEntries.map((e) => (
-                <span
-                  key={e.year}
-                  className={`px-2.5 py-1 rounded ${
-                    e.year === currentEntry.year
-                      ? "bg-[#243f8a] text-white font-semibold border border-[#8DA5D6]/30"
-                      : "bg-transparent"
+          {/* Active Description + 4-Card Visual Engine Grid */}
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {timeline.entries.map((entry, idx) => {
+              const isCurrent = idx === activeIndex;
+              return (
+                <button
+                  key={entry.step}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  className={`text-left p-6 rounded-2xl border transition-all duration-500 cursor-pointer ${
+                    isCurrent
+                      ? "bg-white/[0.12] border-[#b65d32]/80 shadow-[0_24px_48px_-20px_rgba(0,0,0,0.45)] -translate-y-1"
+                      : "bg-white/[0.04] border-white/10 hover:bg-white/[0.08] opacity-70 hover:opacity-100"
                   }`}
                 >
-                  {e.year}
-                </span>
-              ))}
-            </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`text-[12px] font-semibold tracking-[0.16em] uppercase ${
+                        isCurrent ? "text-[#e3936b]" : "text-[#8DA5D6]"
+                      }`}
+                    >
+                      {entry.step}
+                    </span>
+                    <span
+                      className={`h-2 w-2 rounded-full transition-all duration-300 ${
+                        isCurrent
+                          ? "bg-[#b65d32] scale-125 shadow-[0_0_10px_#b65d32]"
+                          : "bg-white/25"
+                      }`}
+                    />
+                  </div>
+                  <h3 className="mt-3 text-[1.25rem] font-semibold text-white tracking-tight">
+                    {entry.headline}
+                  </h3>
+                  <p className="mt-2.5 text-[13.5px] leading-[1.65] text-white/85 font-normal">
+                    {entry.summary}
+                  </p>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -263,7 +262,7 @@ export function TimelineAndStatsSection({
           </RevealOnScroll>
 
           <RevealOnScroll delayMs={100} className="lg:col-span-7 space-y-5">
-            <p className="text-[15px] leading-[1.75] text-[#CCCCCC]">
+            <p className="text-[15px] leading-[1.75] text-white/85">
               {stats.p1}
             </p>
             <p className="text-[15px] leading-[1.75] text-[#8DA5D6]">
@@ -273,10 +272,10 @@ export function TimelineAndStatsSection({
         </div>
 
         {/* Hairline Divider & 4-Column KPI Grid */}
-        <div className="mt-16 pt-12 border-t border-[#CCCCCC]/20 grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-8">
+        <div className="mt-16 pt-12 border-t border-white/15 grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-8">
           {stats.items.map((item, idx) => (
             <RevealOnScroll key={item.id} delayMs={idx * 70}>
-              <div className="group border-t-2 border-[#8DA5D6]/20 hover:border-[#b65d32] pt-4 transition-colors">
+              <div className="group border-t-2 border-[#8DA5D6]/25 hover:border-[#b65d32] pt-4 transition-colors">
                 <div className="text-[2.5rem] sm:text-[3rem] xl:text-[3.5rem] font-semibold tracking-[-0.03em] text-white leading-none">
                   <AnimatedCounter item={item} shouldAnimate={statsVisible} />
                 </div>

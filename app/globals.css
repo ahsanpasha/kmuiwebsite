@@ -23,16 +23,33 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  overflow-x: clip;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-montserrat), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 0px !important;
+  height: 0px !important;
+  display: none !important;
 }
 
 ::selection {
@@ -124,20 +141,22 @@ body {
   animation: shimmerGradient 7s ease-in-out infinite;
 }
 
-/* Custom sleek scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+@keyframes drawUTurn {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0.15;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
 }
 
-::-webkit-scrollbar-track {
-  background: #f5f6f8;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #cccccc;
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #243f8a;
+.animate-u-turn {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: drawUTurn 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }

@@ -4,16 +4,16 @@ export interface PortfolioItem {
   id: string;
   title: string;
   image: string;
+  summary: string;
   description: string;
   sectorTag: string;
   keyMetric: string;
 }
 
 export interface TimelineEntry {
-  year: number;
+  step: string;
   headline: string;
   summary: string;
-  investments: number;
 }
 
 export interface StatItem {
@@ -110,8 +110,8 @@ export interface SiteContent {
     items: PortfolioItem[];
   };
   timeline: {
+    badge: string;
     heading: string;
-    investmentsLabel: string;
     entries: TimelineEntry[];
   };
   stats: {
@@ -173,7 +173,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
   en: {
     nav: {
       about: "About",
-      portfolio: "Portfolio",
+      portfolio: "Business Pillars",
       ventures: "Ventures",
       investors: "Investors",
       news: "News & Events",
@@ -269,9 +269,9 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         "Our mission is to identify, develop, invest in, and scale promising businesses across diverse sectors and international markets. Through strategic partnerships, joint ventures, professional expertise, and operational excellence, we are committed to building sustainable enterprises, delivering exceptional value to our stakeholders, and creating meaningful opportunities for long-term growth.",
     },
     portfolio: {
-      badge: "Portfolio Snapshot",
-      headingPart1: "Diversified ventures, disciplined capital,",
-      headingPart2: "scaling businesses across global markets.",
+      badge: "Business Pillars",
+      headingPart1: "Core Business Pillars",
+      headingPart2: "Driving growth and innovation across specialized sectors.",
       cta: "Explore our portfolio",
       items: [
         {
@@ -279,102 +279,96 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           title: "Global E-Commerce",
           image: "/Images/portfolio-retail.jpg",
           sectorTag: "Digital Commerce",
-          keyMetric: "PK • UK • US Markets",
+          keyMetric: "Multi-Continent Reach",
+          summary:
+            "Building and scaling global e-commerce platforms with robust International supply chains.",
           description:
-            "Building and scaling high-growth cross-border e-commerce brands and digital retail operations across leading international marketplaces through supply chain agility, brand positioning, and performance execution.",
+            "Our platforms serve millions of customers across multiple continents.",
         },
         {
           id: "brand-partnerships",
           title: "Brand Partnerships",
           image: "/Images/portfolio-realestate.svg",
-          sectorTag: "Joint Ventures",
-          keyMetric: "Strategic Alliances",
+          sectorTag: "Strategic Alliances",
+          keyMetric: "Global Brand Network",
+          summary:
+            "Strengthen alliances with premium global brands to expand market reach and enhance customer experiences.",
           description:
-            "Collaborating with visionary founders, operators, and consumer labels to co-develop market entry strategies, commercial distribution channels, and sustainable long-term brand equity.",
+            "We partner with world-class brands to drive growth and innovation.",
         },
         {
           id: "consultancy-services",
-          title: "Consultancy Services",
+          title: "Consultancy",
           image: "/Images/portfolio-education.svg",
           sectorTag: "Advisory & Strategy",
           keyMetric: "Operational Excellence",
+          summary:
+            "Expert advisory services for market entry, operational optimization, and strategic decision-making.",
           description:
-            "Delivering executive business advisory, corporate structuring, market intelligence, and operational transformation to help partner enterprises scale across competitive international markets.",
+            "Expert advisory services for market entry, operational optimization, and strategic decision-making.",
         },
         {
           id: "investment-management",
           title: "Investment Management",
           image: "/Images/portfolio-finance.svg",
           sectorTag: "Capital Stewardship",
-          keyMetric: "Long-Term Value",
+          keyMetric: "High-Yield Portfolios",
+          summary:
+            "Developed scalable investment funds and managed portfolios.",
           description:
-            "Deploying disciplined capital into scalable ventures with active portfolio governance, financial oversight, and strategic value creation across digital and real-economy businesses.",
+            "We manage diversified portfolios focused on high-yield opportunities.",
         },
         {
           id: "restaurant-franchise",
           title: "Restaurant Franchise",
           image: "/Images/portfolio-hospitality.svg",
           sectorTag: "Hospitality & F&B",
-          keyMetric: "Multi-Unit Growth",
+          keyMetric: "e.g. Chaaye Khana",
+          summary:
+            "Scaled franchise models across diverse markets (e.g. Chaaye Khana).",
           description:
-            "Developing, operating, and scaling premier hospitality concepts and restaurant franchises built on operational consistency, culinary quality, and memorable guest experiences.",
+            "Our programs enable rapid expansion while maintaining brand consistency.",
         },
         {
           id: "international-expansion",
           title: "International Expansion",
           image: "/Images/portfolio-logistics.svg",
           sectorTag: "Cross-Border Scale",
-          keyMetric: "6 Global Offices",
+          keyMetric: "Sustainable Growth",
+          summary:
+            "Expanded into new markets with a focus on sustainable growth.",
           description:
-            "Connecting high-potential businesses across Pakistan, the United Kingdom, and the United States through international market entry, workspace ecosystems, and cross-border execution.",
+            "Expanded into new markets with a focus on sustainable growth.",
         },
       ],
     },
     timeline: {
-      heading: "KMUI Timeline",
-      investmentsLabel: "Active Ventures",
+      badge: "Our Path to Success",
+      heading: "The KMUI Engine",
       entries: [
         {
-          year: 2016,
-          headline: "Group Foundation",
+          step: "01",
+          headline: "Insight",
           summary:
-            "Established the foundational venture and consultancy framework with a focus on digital commerce and operational excellence.",
-          investments: 2,
+            "We gather critical data on your market, brand, and audience to set a strategic foundation.",
         },
         {
-          year: 2018,
-          headline: "E-Commerce & Digital Expansion",
+          step: "02",
+          headline: "Strategy",
           summary:
-            "Scaled cross-border e-commerce brands and digital marketplace operations across international consumer segments.",
-          investments: 4,
+            "We align our expert insights directly with your high-level business goals.",
         },
         {
-          year: 2020,
-          headline: "Advisory & Investment Platform",
+          step: "03",
+          headline: "Activate",
           summary:
-            "Formalized professional consultancy and investment management services to back high-potential founders and joint ventures.",
-          investments: 6,
+            "We bring strategic plans to life with precision and speed.",
         },
         {
-          year: 2022,
-          headline: "Hospitality & Workspace Ventures",
+          step: "04",
+          headline: "Deliver",
           summary:
-            "Diversified into restaurant franchises, lifestyle concepts, and collaborative workspace operations.",
-          investments: 8,
-        },
-        {
-          year: 2024,
-          headline: "Tri-Market Global Presence",
-          summary:
-            "Strengthened operational footprint across Pakistan, the United Kingdom, and the United States with 6 global offices.",
-          investments: 10,
-        },
-        {
-          year: 2026,
-          headline: "Global Strategic Partnerships",
-          summary:
-            "Leading 10+ diversified projects with a 100+ person team delivering sustainable growth across international markets.",
-          investments: 12,
+            "Where strategy meets reality, driving tangible global results.",
         },
       ],
     },
@@ -584,7 +578,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
   ru: {
     nav: {
       about: "О группе",
-      portfolio: "Портфель",
+      portfolio: "Направления бизнеса",
       ventures: "Проекты",
       investors: "Инвесторам",
       news: "Новости и события",
@@ -680,112 +674,106 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         "Наша миссия — выявлять, развивать, инвестировать и масштабировать перспективные компании в различных секторах и на международных рынках. Благодаря стратегическим партнерствам, совместным предприятиям, профессиональной экспертизе и операционному совершенству мы создаем устойчивые компании, обеспечиваем высокую ценность для стейкхолдеров и открываем возможности для долгосрочного роста.",
     },
     portfolio: {
-      badge: "Обзор портфеля",
-      headingPart1: "Диверсифицированные проекты, устойчивый капитал,",
-      headingPart2: "масштабирование бизнеса на глобальных рынках.",
+      badge: "Направления бизнеса",
+      headingPart1: "Core Business Pillars",
+      headingPart2: "Рост и инновации в ключевых специализированных секторах.",
       cta: "Изучить портфель",
       items: [
         {
           id: "global-ecommerce",
-          title: "Глобальный E-Commerce",
+          title: "Global E-Commerce",
           image: "/Images/portfolio-retail.jpg",
           sectorTag: "Цифровая коммерция",
-          keyMetric: "Рынки PK • UK • US",
+          keyMetric: "Глобальный охват",
+          summary:
+            "Создание и масштабирование глобальных платформ электронной коммерции с надежными международными цепочками поставок.",
           description:
-            "Создание и масштабирование международных брендов электронной коммерции и цифровой розничной торговли с опорой на гибкие цепочки поставок и эффективное позиционирование.",
+            "Наши платформы обслуживают миллионы клиентов на разных континентах.",
         },
         {
           id: "brand-partnerships",
-          title: "Бренд-партнерства",
+          title: "Brand Partnerships",
           image: "/Images/portfolio-realestate.svg",
-          sectorTag: "Совместные предприятия",
-          keyMetric: "Стратегические альянсы",
+          sectorTag: "Стратегические альянсы",
+          keyMetric: "Мировые бренды",
+          summary:
+            "Укрепление альянсов с ведущими глобальными брендами для расширения рыночного присутствия и клиентского опыта.",
           description:
-            "Сотрудничество с основателями, операторами и потребительскими брендами для совместного выхода на рынки, развития дистрибуции и долгосрочного роста стоимости бренда.",
+            "Мы сотрудничаем с брендами мирового уровня для роста и инноваций.",
         },
         {
           id: "consultancy-services",
-          title: "Консалтинговые услуги",
+          title: "Consultancy",
           image: "/Images/portfolio-education.svg",
           sectorTag: "Стратегия и консалтинг",
           keyMetric: "Операционное совершенство",
+          summary:
+            "Экспертный консалтинг по выходу на рынки, оптимизации операций и принятию стратегических решений.",
           description:
-            "Управленческий консалтинг, корпоративное структурирование, рыночная аналитика и операционная трансформация для масштабирования компаний на международных рынках.",
+            "Экспертный консалтинг по выходу на рынки, оптимизации операций и принятию стратегических решений.",
         },
         {
           id: "investment-management",
-          title: "Управление инвестициями",
+          title: "Investment Management",
           image: "/Images/portfolio-finance.svg",
           sectorTag: "Управление капиталом",
-          keyMetric: "Долгосрочная ценность",
+          keyMetric: "Высокая доходность",
+          summary:
+            "Развитие масштабируемых инвестиционных фондов и управление портфелями.",
           description:
-            "Дисциплинированное размещение капитала в масштабируемых проектах с активным корпоративным управлением и финансовым контролем.",
+            "Мы управляем диверсифицированными портфелями с фокусом на высокодоходные возможности.",
         },
         {
           id: "restaurant-franchise",
-          title: "Ресторанные франшизы",
+          title: "Restaurant Franchise",
           image: "/Images/portfolio-hospitality.svg",
           sectorTag: "Гостеприимство и F&B",
-          keyMetric: "Развитие сети",
+          keyMetric: "напр. Chaaye Khana",
+          summary:
+            "Масштабирование франчайзинговых моделей на различных рынках (напр. Chaaye Khana).",
           description:
-            "Запуск, управление и масштабирование ресторанных франшиз и концепций гостеприимства с высокими стандартами сервиса и сильной экономикой точек.",
+            "Наши программы обеспечивают быстрое расширение при сохранении стандартов бренда.",
         },
         {
           id: "international-expansion",
-          title: "Международная экспансия",
+          title: "International Expansion",
           image: "/Images/portfolio-logistics.svg",
-          sectorTag: "Глобальный рост",
-          keyMetric: "6 офисов в мире",
+          sectorTag: "Международный рост",
+          keyMetric: "Устойчивое развитие",
+          summary:
+            "Выход на новые рынки с фокусом на устойчивый долгосрочный рост.",
           description:
-            "Объединение рынков Пакистана, Великобритании и США через выход на новые рынки, инфраструктуру рабочих пространств и трансграничное развитие бизнеса.",
+            "Выход на новые рынки с фокусом на устойчивый долгосрочный рост.",
         },
       ],
     },
     timeline: {
-      heading: "История KMUI",
-      investmentsLabel: "Активные проекты",
+      badge: "Наш путь к успеху",
+      heading: "Механизм KMUI",
       entries: [
         {
-          year: 2016,
-          headline: "Основание группы",
+          step: "01",
+          headline: "Insight",
           summary:
-            "Создание базовой платформы для развития проектов, консалтинга и цифровой коммерции.",
-          investments: 2,
+            "Мы собираем ключевые данные о рынке, бренде и аудитории для создания надежной стратегической базы.",
         },
         {
-          year: 2018,
-          headline: "Рост E-Commerce",
+          step: "02",
+          headline: "Strategy",
           summary:
-            "Масштабирование трансграничных брендов электронной коммерции и маркетплейсов.",
-          investments: 4,
+            "Мы связываем нашу аналитическую экспертизу напрямую с вашими ключевыми бизнес-целями.",
         },
         {
-          year: 2020,
-          headline: "Консалтинг и инвестиции",
+          step: "03",
+          headline: "Activate",
           summary:
-            "Развитие профессионального консалтинга и управления инвестициями для совместных предприятий.",
-          investments: 6,
+            "Мы воплощаем стратегические планы в жизнь с высокой точностью и скоростью.",
         },
         {
-          year: 2022,
-          headline: "Гостеприимство и рабочие пространства",
+          step: "04",
+          headline: "Deliver",
           summary:
-            "Диверсификация в ресторанные франшизы, лайфстайл-проекты и современные коворкинги.",
-          investments: 8,
-        },
-        {
-          year: 2024,
-          headline: "Присутствие в трех странах",
-          summary:
-            "Укрепление позиций в Пакистане, Великобритании и США с сетью из 6 международных офисов.",
-          investments: 10,
-        },
-        {
-          year: 2026,
-          headline: "Глобальные партнерства",
-          summary:
-            "Более 10 диверсифицированных проектов и команда из 100+ специалистов по всему миру.",
-          investments: 12,
+            "Где стратегия становится реальностью, принося измеримые глобальные результаты.",
         },
       ],
     },
