@@ -57,7 +57,7 @@ export function PortfolioSection({
         <RevealOnScroll delayMs={80}>
           <div
             onMouseLeave={() => setActiveIndex(null)}
-            className="relative flex flex-col lg:flex-row lg:h-[520px] w-full rounded-[28px] overflow-hidden bg-[#142352] shadow-[0_32px_72px_-24px_rgba(24,43,96,0.45)] divide-y lg:divide-y-0 lg:divide-x divide-white/15"
+            className="relative flex flex-col lg:flex-row lg:h-[520px] w-full overflow-hidden bg-[#142352] shadow-[0_32px_72px_-24px_rgba(24,43,96,0.45)] divide-y lg:divide-y-0 lg:divide-x divide-white/15"
           >
             {content.items.map((item, idx) => {
               const isActive = idx === activeIndex;
