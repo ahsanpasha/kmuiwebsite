@@ -42,6 +42,7 @@ export function HomeClient() {
 
         <AboutSection
           content={content.about}
+          stats={content.stats.items}
           onDiscoverMore={() => setModal({ type: "about" })}
         />
 
