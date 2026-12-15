@@ -288,7 +288,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         {
           id: "brand-partnerships",
           title: "Brand Partnerships",
-          image: "/Images/portfolio-realestate.svg",
+          image: "/Images/about-towers.jpg",
           sectorTag: "Strategic Alliances",
           keyMetric: "Chaaye Khana • TONI&GUY",
           summary:
@@ -299,7 +299,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         {
           id: "consultancy-services",
           title: "Consultancy Services",
-          image: "/Images/portfolio-education.svg",
+          image: "/Images/news-logistics.jpg",
           sectorTag: "Advisory & Strategy",
           keyMetric: "Operational Improvement",
           summary:
@@ -310,7 +310,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         {
           id: "investment-management",
           title: "Investment Management",
-          image: "/Images/portfolio-finance.svg",
+          image: "/Images/news-finance.jpg",
           sectorTag: "Capital Stewardship",
           keyMetric: "Sustainable Growth",
           summary:
@@ -671,7 +671,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         {
           id: "brand-partnerships",
           title: "Brand Partnerships",
-          image: "/Images/portfolio-realestate.svg",
+          image: "/Images/about-towers.jpg",
           sectorTag: "Стратегические альянсы",
           keyMetric: "Chaaye Khana • TONI&GUY",
           summary:
@@ -682,7 +682,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         {
           id: "consultancy-services",
           title: "Consultancy Services",
-          image: "/Images/portfolio-education.svg",
+          image: "/Images/news-logistics.jpg",
           sectorTag: "Стратегия и консалтинг",
           keyMetric: "Операционное развитие",
           summary:
@@ -693,7 +693,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         {
           id: "investment-management",
           title: "Investment Management",
-          image: "/Images/portfolio-finance.svg",
+          image: "/Images/news-finance.jpg",
           sectorTag: "Управление капиталом",
           keyMetric: "Устойчивый рост",
           summary:
