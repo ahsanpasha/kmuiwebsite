@@ -139,11 +139,21 @@ export function AboutSection({
         {/* Key Figures Replacing the Image Below About KMUI */}
         <div
           ref={statsRef}
-          className="mt-14 md:mt-16 pt-4 max-w-5xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 text-center"
+          className="mt-14 md:mt-16 pt-4 max-w-5xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-y-8 lg:gap-y-0 text-center"
         >
           {stats.map((item, idx) => (
-            <RevealOnScroll key={item.id} delayMs={idx * 70}>
-              <div className="group flex flex-col items-center">
+            <RevealOnScroll
+              key={item.id}
+              delayMs={idx * 70}
+              className={`px-4 sm:px-6 lg:px-8 ${
+                idx < 3
+                  ? idx % 2 === 0
+                    ? "border-r border-[#CCCCCC]/80"
+                    : "lg:border-r lg:border-[#CCCCCC]/80"
+                  : ""
+              }`}
+            >
+              <div className="group flex flex-col items-center py-2">
                 <div className="text-[2.65rem] sm:text-[3.15rem] md:text-[3.6rem] font-semibold tracking-[-0.03em] leading-none text-[#243f8a]">
                   <AboutStatCounter item={item} shouldAnimate={statsVisible} />
                 </div>

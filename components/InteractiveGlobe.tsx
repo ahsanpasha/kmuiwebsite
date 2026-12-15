@@ -282,10 +282,10 @@ export function InteractiveGlobe() {
     fillLight.position.set(3.5, -1.5, 2.5);
     scene.add(fillLight);
 
-    // Globe Group
+    // Globe Group — start oriented directly on Pakistan (74.3°E, 31.5°N) and rotate toward UK & US
     const globeGroup = new THREE.Group();
     globeGroup.rotation.x = 0.32;
-    globeGroup.rotation.y = 1.95;
+    globeGroup.rotation.y = 3.35;
     scene.add(globeGroup);
 
     const RADIUS = 1;

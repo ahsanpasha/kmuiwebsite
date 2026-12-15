@@ -279,66 +279,44 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           title: "Global E-Commerce",
           image: "/Images/portfolio-retail.jpg",
           sectorTag: "Digital Commerce",
-          keyMetric: "Multi-Continent Reach",
+          keyMetric: "Online Retail & Marketplaces",
           summary:
-            "Building and scaling global e-commerce platforms with robust International supply chains.",
+            "Developing and managing online retail operations across digital platforms and marketplaces.",
           description:
-            "Our platforms serve millions of customers across multiple continents.",
+            "Developing and managing online retail operations across digital platforms and marketplaces.",
         },
         {
           id: "brand-partnerships",
           title: "Brand Partnerships",
           image: "/Images/portfolio-realestate.svg",
           sectorTag: "Strategic Alliances",
-          keyMetric: "Global Brand Network",
+          keyMetric: "Chaaye Khana • TONI&GUY",
           summary:
-            "Strengthen alliances with premium global brands to expand market reach and enhance customer experiences.",
+            "Building strategic alliances and franchise collaborations including Chaaye Khana and TONI&GUY.",
           description:
-            "We partner with world-class brands to drive growth and innovation.",
+            "Building strategic alliances and franchise collaborations including Chaaye Khana and TONI&GUY.",
         },
         {
           id: "consultancy-services",
-          title: "Consultancy",
+          title: "Consultancy Services",
           image: "/Images/portfolio-education.svg",
           sectorTag: "Advisory & Strategy",
-          keyMetric: "Operational Excellence",
+          keyMetric: "Operational Improvement",
           summary:
-            "Expert advisory services for market entry, operational optimization, and strategic decision-making.",
+            "Providing business, financial & strategic guidance to support planning, informed decision making and operational improvement.",
           description:
-            "Expert advisory services for market entry, operational optimization, and strategic decision-making.",
+            "Providing business, financial & strategic guidance to support planning, informed decision making and operational improvement.",
         },
         {
           id: "investment-management",
           title: "Investment Management",
           image: "/Images/portfolio-finance.svg",
           sectorTag: "Capital Stewardship",
-          keyMetric: "High-Yield Portfolios",
-          summary:
-            "Developed scalable investment funds and managed portfolios.",
-          description:
-            "We manage diversified portfolios focused on high-yield opportunities.",
-        },
-        {
-          id: "restaurant-franchise",
-          title: "Restaurant Franchise",
-          image: "/Images/portfolio-hospitality.svg",
-          sectorTag: "Hospitality & F&B",
-          keyMetric: "e.g. Chaaye Khana",
-          summary:
-            "Scaled franchise models across diverse markets (e.g. Chaaye Khana).",
-          description:
-            "Our programs enable rapid expansion while maintaining brand consistency.",
-        },
-        {
-          id: "international-expansion",
-          title: "International Expansion",
-          image: "/Images/portfolio-logistics.svg",
-          sectorTag: "Cross-Border Scale",
           keyMetric: "Sustainable Growth",
           summary:
-            "Expanded into new markets with a focus on sustainable growth.",
+            "Supporting investment planning and connecting businesses with potential investment partners for sustainable business growth and prosperity.",
           description:
-            "Expanded into new markets with a focus on sustainable growth.",
+            "Supporting investment planning and connecting businesses with potential investment partners for sustainable business growth and prosperity.",
         },
       ],
     },
@@ -684,66 +662,44 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           title: "Global E-Commerce",
           image: "/Images/portfolio-retail.jpg",
           sectorTag: "Цифровая коммерция",
-          keyMetric: "Глобальный охват",
+          keyMetric: "Онлайн-ритейл и маркетплейсы",
           summary:
-            "Создание и масштабирование глобальных платформ электронной коммерции с надежными международными цепочками поставок.",
+            "Развитие и управление онлайн-ритейлом на цифровых платформах и маркетплейсах.",
           description:
-            "Наши платформы обслуживают миллионы клиентов на разных континентах.",
+            "Развитие и управление онлайн-ритейлом на цифровых платформах и маркетплейсах.",
         },
         {
           id: "brand-partnerships",
           title: "Brand Partnerships",
           image: "/Images/portfolio-realestate.svg",
           sectorTag: "Стратегические альянсы",
-          keyMetric: "Мировые бренды",
+          keyMetric: "Chaaye Khana • TONI&GUY",
           summary:
-            "Укрепление альянсов с ведущими глобальными брендами для расширения рыночного присутствия и клиентского опыта.",
+            "Создание стратегических альянсов и франчайзинговых партнерств, включая Chaaye Khana и TONI&GUY.",
           description:
-            "Мы сотрудничаем с брендами мирового уровня для роста и инноваций.",
+            "Создание стратегических альянсов и франчайзинговых партнерств, включая Chaaye Khana и TONI&GUY.",
         },
         {
           id: "consultancy-services",
-          title: "Consultancy",
+          title: "Consultancy Services",
           image: "/Images/portfolio-education.svg",
           sectorTag: "Стратегия и консалтинг",
-          keyMetric: "Операционное совершенство",
+          keyMetric: "Операционное развитие",
           summary:
-            "Экспертный консалтинг по выходу на рынки, оптимизации операций и принятию стратегических решений.",
+            "Деловое, финансовое и стратегическое консультирование для планирования, принятия решений и повышения эффективности.",
           description:
-            "Экспертный консалтинг по выходу на рынки, оптимизации операций и принятию стратегических решений.",
+            "Деловое, финансовое и стратегическое консультирование для планирования, принятия решений и повышения эффективности.",
         },
         {
           id: "investment-management",
           title: "Investment Management",
           image: "/Images/portfolio-finance.svg",
           sectorTag: "Управление капиталом",
-          keyMetric: "Высокая доходность",
+          keyMetric: "Устойчивый рост",
           summary:
-            "Развитие масштабируемых инвестиционных фондов и управление портфелями.",
+            "Поддержка инвестиционного планирования и соединение компаний с потенциальными инвесторами для устойчивого роста.",
           description:
-            "Мы управляем диверсифицированными портфелями с фокусом на высокодоходные возможности.",
-        },
-        {
-          id: "restaurant-franchise",
-          title: "Restaurant Franchise",
-          image: "/Images/portfolio-hospitality.svg",
-          sectorTag: "Гостеприимство и F&B",
-          keyMetric: "напр. Chaaye Khana",
-          summary:
-            "Масштабирование франчайзинговых моделей на различных рынках (напр. Chaaye Khana).",
-          description:
-            "Наши программы обеспечивают быстрое расширение при сохранении стандартов бренда.",
-        },
-        {
-          id: "international-expansion",
-          title: "International Expansion",
-          image: "/Images/portfolio-logistics.svg",
-          sectorTag: "Международный рост",
-          keyMetric: "Устойчивое развитие",
-          summary:
-            "Выход на новые рынки с фокусом на устойчивый долгосрочный рост.",
-          description:
-            "Выход на новые рынки с фокусом на устойчивый долгосрочный рост.",
+            "Поддержка инвестиционного планирования и соединение компаний с потенциальными инвесторами для устойчивого роста.",
         },
       ],
     },
