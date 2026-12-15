@@ -15,7 +15,7 @@ export function PortfolioSection({
   content,
   onExploreCases,
 }: PortfolioSectionProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   return (
     <section
@@ -53,9 +53,12 @@ export function PortfolioSection({
           </div>
         </RevealOnScroll>
 
-        {/* Kinetic Expanding Panoramic Blades (Unified Showcase, Zero Box Grid) */}
+        {/* Kinetic Expanding Panoramic Blades (Starts Closed, Expands on Hover) */}
         <RevealOnScroll delayMs={80}>
-          <div className="relative flex flex-col lg:flex-row lg:h-[520px] w-full rounded-[28px] overflow-hidden bg-[#142352] shadow-[0_32px_72px_-24px_rgba(24,43,96,0.45)] divide-y lg:divide-y-0 lg:divide-x divide-white/15">
+          <div
+            onMouseLeave={() => setActiveIndex(null)}
+            className="relative flex flex-col lg:flex-row lg:h-[520px] w-full rounded-[28px] overflow-hidden bg-[#142352] shadow-[0_32px_72px_-24px_rgba(24,43,96,0.45)] divide-y lg:divide-y-0 lg:divide-x divide-white/15"
+          >
             {content.items.map((item, idx) => {
               const isActive = idx === activeIndex;
               const num = String(idx + 1).padStart(2, "0");
@@ -68,11 +71,13 @@ export function PortfolioSection({
                   aria-expanded={isActive}
                   onMouseEnter={() => setActiveIndex(idx)}
                   onFocus={() => setActiveIndex(idx)}
-                  onClick={() => setActiveIndex(idx)}
+                  onClick={() =>
+                    setActiveIndex((prev) => (prev === idx ? null : idx))
+                  }
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
-                      setActiveIndex(idx);
+                      setActiveIndex((prev) => (prev === idx ? null : idx));
                     }
                   }}
                   style={{
@@ -80,8 +85,10 @@ export function PortfolioSection({
                   }}
                   className={`relative overflow-hidden cursor-pointer outline-none transition-all duration-700 ${
                     isActive
-                      ? "lg:flex-[2.6] min-h-[290px] lg:min-h-0"
-                      : "lg:flex-[0.9] min-h-[108px] lg:min-h-0"
+                      ? "lg:flex-[2.4] min-h-[290px] lg:min-h-0"
+                      : activeIndex === null
+                      ? "lg:flex-1 min-h-[120px] lg:min-h-0"
+                      : "lg:flex-[0.85] min-h-[108px] lg:min-h-0"
                   }`}
                 >
                   {/* High-Res Architectural & Business Photography */}
@@ -92,20 +99,18 @@ export function PortfolioSection({
                     sizes="(max-width: 1024px) 100vw, 45vw"
                     className={`object-cover object-center transition-all duration-700 ease-out ${
                       isActive
-                        ? "scale-100 opacity-55"
-                        : "scale-110 opacity-28 grayscale-[30%]"
+                        ? "scale-100 opacity-75"
+                        : "scale-105 opacity-50 grayscale-[15%]"
                     }`}
                   />
 
-                  {/* Deep Royal Blue Atmospheric Gradient */}
+                  {/* Lighter Royal Blue Atmospheric Gradient so Underlying Photos Shine Through */}
                   <div
-                    className={`absolute inset-0 transition-opacity duration-500 ${
-                      isActive ? "opacity-95" : "opacity-90"
-                    }`}
+                    className="absolute inset-0 transition-all duration-500"
                     style={{
                       background: isActive
-                        ? "linear-gradient(180deg, rgba(20, 36, 84, 0.42) 0%, rgba(24, 43, 96, 0.72) 45%, rgba(15, 27, 64, 0.96) 100%)"
-                        : "linear-gradient(180deg, rgba(20, 36, 84, 0.78) 0%, rgba(16, 28, 66, 0.92) 100%)",
+                        ? "linear-gradient(180deg, rgba(20, 36, 84, 0.20) 0%, rgba(24, 43, 96, 0.50) 48%, rgba(13, 24, 58, 0.90) 100%)"
+                        : "linear-gradient(180deg, rgba(20, 36, 84, 0.38) 0%, rgba(16, 28, 66, 0.82) 100%)",
                     }}
                   />
 
