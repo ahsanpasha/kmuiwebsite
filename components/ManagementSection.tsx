@@ -18,7 +18,10 @@ export function ManagementSection({ content }: ManagementSectionProps) {
   };
 
   return (
-    <section className="relative bg-gradient-to-b from-[#1E2433] via-[#1B2542] to-[#1E2433] text-white py-20 md:py-28 overflow-hidden border-t border-[#CCCCCC]/10">
+    <section
+      id="investors"
+      className="relative bg-gradient-to-b from-[#1E2433] via-[#1B2542] to-[#1E2433] text-white py-20 md:py-28 overflow-hidden border-t border-[#CCCCCC]/10 scroll-mt-16"
+    >
       {/* Atmospheric Radial Royal Blue Glow Behind Portrait Grid */}
       <div
         className="pointer-events-none absolute top-1/4 right-1/4 w-[720px] h-[720px] rounded-full opacity-55 blur-3xl animate-glow"

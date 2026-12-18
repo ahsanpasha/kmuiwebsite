@@ -166,16 +166,16 @@ export function AboutSection({
         </div>
       </div>
 
-      {/* What We Stand For (Vision & Mission) — Clean White Background */}
+      {/* What We Stand For (Vision & Mission) — Light Grey Background */}
       <div
         ref={standForRef}
-        className="relative w-full bg-white text-[#1E2433] pt-8 md:pt-12 pb-20 md:pb-28 overflow-hidden"
+        className="relative w-full bg-[#F5F6F8] text-[#1E2433] pt-16 md:pt-20 pb-20 md:pb-28 overflow-hidden"
       >
         {/* Animated 3 Architectural Lines Entering Directly from Right Edge of Screen */}
         <svg
           viewBox="0 0 560 250"
           fill="none"
-          className="hidden md:block pointer-events-none absolute right-0 top-4 w-[38vw] min-w-[360px] max-w-[620px] aspect-[560/250] z-[1]"
+          className="hidden md:block pointer-events-none absolute right-0 top-10 w-[38vw] min-w-[360px] max-w-[620px] aspect-[560/250] z-[1]"
           aria-hidden="true"
         >
           <path
@@ -219,7 +219,7 @@ export function AboutSection({
 
           <div className="mt-10 md:mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
             <RevealOnScroll delayMs={80} className="lg:col-span-4">
-              <div className="h-full p-6 rounded-2xl border border-[#CCCCCC]/65 bg-[#F8F9FC] hover:border-[#8DA5D6] transition-colors">
+              <div className="h-full p-6 rounded-2xl border border-[#CCCCCC]/65 bg-white hover:border-[#8DA5D6] shadow-[0_14px_36px_-24px_rgba(30,36,51,0.18)] transition-all">
                 <div className="flex items-center gap-3.5">
                   <div className="w-10 h-10 rounded-lg bg-[#243f8a]/10 border border-[#8DA5D6]/40 flex items-center justify-center text-[#243f8a]">
                     <VisionEyeIcon className="w-5 h-5" />
@@ -235,7 +235,7 @@ export function AboutSection({
             </RevealOnScroll>
 
             <RevealOnScroll delayMs={150} className="lg:col-span-4">
-              <div className="h-full p-6 rounded-2xl border border-[#CCCCCC]/65 bg-[#F8F9FC] hover:border-[#b65d32]/60 transition-colors">
+              <div className="h-full p-6 rounded-2xl border border-[#CCCCCC]/65 bg-white hover:border-[#b65d32]/60 shadow-[0_14px_36px_-24px_rgba(30,36,51,0.18)] transition-all">
                 <div className="flex items-center gap-3.5">
                   <div className="w-10 h-10 rounded-lg bg-[#b65d32]/10 border border-[#b65d32]/30 flex items-center justify-center text-[#b65d32]">
                     <MissionTargetIcon className="w-5 h-5" />

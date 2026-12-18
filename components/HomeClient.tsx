@@ -53,10 +53,7 @@ export function HomeClient() {
           }
         />
 
-        <TimelineAndStatsSection
-          timeline={content.timeline}
-          stats={content.stats}
-        />
+        <TimelineAndStatsSection timeline={content.timeline} />
 
         <ManagementSection content={content.team} />
 
