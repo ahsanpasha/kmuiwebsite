@@ -52,13 +52,14 @@ export function PortfolioSection({
             </div>
           </div>
         </RevealOnScroll>
+      </div>
 
-        {/* Kinetic Expanding Panoramic Blades (Starts Closed, Expands on Hover) */}
-        <RevealOnScroll delayMs={80}>
-          <div
-            onMouseLeave={() => setActiveIndex(null)}
-            className="relative flex flex-col lg:flex-row lg:h-[520px] w-full overflow-hidden bg-[#142352] shadow-[0_32px_72px_-24px_rgba(24,43,96,0.45)] divide-y lg:divide-y-0 lg:divide-x divide-white/15"
-          >
+      {/* Full-Width Edge-to-Edge Kinetic Expanding Panoramic Blades */}
+      <RevealOnScroll delayMs={80} className="w-full">
+        <div
+          onMouseLeave={() => setActiveIndex(null)}
+          className="relative flex flex-col lg:flex-row lg:h-[540px] w-full overflow-hidden bg-[#142352] shadow-[0_32px_72px_-24px_rgba(24,43,96,0.45)] divide-y lg:divide-y-0 lg:divide-x divide-white/15"
+        >
             {content.items.map((item, idx) => {
               const isActive = idx === activeIndex;
               const num = String(idx + 1).padStart(2, "0");
@@ -185,7 +186,6 @@ export function PortfolioSection({
             })}
           </div>
         </RevealOnScroll>
-      </div>
     </section>
   );
 }
